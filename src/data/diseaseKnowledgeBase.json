@@ -1,0 +1,1466 @@
+{
+  "version": "1.0.0",
+  "source": "ICAR / KVK Verified Rural Advisory Knowledge Base",
+  "diseases": [
+    {
+      "id": "potato_late_blight",
+      "cropKey": "potato",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Metalaxyl 8% + Mancozeb 64% WP",
+        "Cymoxanil 8% + Mancozeb 64% WP"
+      ],
+      "defaultAffectedBox": {
+        "x": 36,
+        "y": 24,
+        "w": 42,
+        "h": 48
+      },
+      "localized": {
+        "bn": {
+          "cropName": "আলু",
+          "diseaseName": "আলুর নাবি ধসা রোগ",
+          "shortNote": "পাতার নিচে কালো পচা দাগ",
+          "simpleWhy": "ঠান্ডা ও ভেজা বাতাসে এই কালো পচা রোগ দ্রুত ছড়ায়।",
+          "organicRemedies": [
+            "নিরাপদ জৈব তামার জল (১.৫ গ্রাম প্রতি লিটার জলে) হালকা করে স্প্রে করুন।",
+            "ট্রাইকোডার্মা জৈব মিশ্রণ গাছের গোড়ায় দিন।"
+          ],
+          "preventiveActions": [
+            "১. পচা ও দাগ ধরা পাতাগুলো গাছ থেকে তুলে দূরে মাটিতে পুঁতে দিন।",
+            "২. জমিতে বাড়তি জল জমতে দেবেন না, জমির নালা পরিষ্কার রাখুন।",
+            "৩. নিরাপদ জৈব তামার ওষুধ জলে গুলে বিকেলে স্প্রে করুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "आलू",
+          "diseaseName": "आलू का पिछेती झुलसा रोग",
+          "shortNote": "पत्ती के नीचे काले सड़ने वाले धब्बे",
+          "simpleWhy": "ठंड और नमी बढ़ने से यह काला झुलसा रोग तेज़ी से फैलता है।",
+          "organicRemedies": [
+            "सुरक्षित जैविक ताँबे का घोल (१.५ ग्राम प्रति लीटर पानी) हल्का छिड़कें।",
+            "ट्राइकोडर्मा जैविक खाद पौधे की जड़ के पास डालें।"
+          ],
+          "preventiveActions": [
+            "१. सड़े और दाग वाले पत्ते तोड़कर खेत से दूर मिट्टी में दबा दें।",
+            "२. खेत में ज़्यादा पानी न रुकने दें, नाली साफ़ रखें।",
+            "३. सुरक्षित जैविक ताँबे की दवा पानी में घोलकर शाम को छिड़कें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "बटाटा",
+          "diseaseName": "बटाट्याचा उशिरा येणारा करपा रोग",
+          "shortNote": "पानांवरील काळे कुजणारे डाग",
+          "simpleWhy": "थंडी आणि ओलसर हवेमुळे हा काळा करपा वेगाने पसरतो.",
+          "organicRemedies": [
+            "सुरक्षित सेंद्रिय तांबे (१.५ ग्रॅम प्रति लिटर पाणी) हलके फवारा.",
+            "ट्रायकोडर्मा जैविक मिश्रण झाडांच्या मुळांजवळ द्या."
+          ],
+          "preventiveActions": [
+            "१. कुजलेली आणि डाग पडलेली पाने काढून शेताबाहेर मातीत गाडून टाका.",
+            "२. शेतात जास्तीचे पाणी साचू देऊ नका, पाण्याचा निचरा स्वच्छ ठेवा.",
+            "३. सुरक्षित सेंद्रिय तांबे पाण्यात मिसळून संध्याकाळी फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "బంగాళాదుంప",
+          "diseaseName": "బంగాళాదుంప లేట్ బ్లైట్ తెగులు",
+          "shortNote": "ఆకులపై నల్లగా కుళ్ళే మచ్చలు",
+          "simpleWhy": "చల్లని తేమ వాతావరణంలో ఈ నల్ల మచ్చ తెగులు వేగంగా వ్యాపిస్తుంది.",
+          "organicRemedies": [
+            "సురక్షిత సేంద్రీయ రాగి ద్రావణం (లీటర్ నీటికి 1.5 గ్రా.) తేలికగా పిచికారీ చేయండి.",
+            "ట్రైకోడెర్మా సేంద్రీయ మిశ్రమాన్ని మొక్క మొదట్లో వేయండి."
+          ],
+          "preventiveActions": [
+            "1. కుళ్ళిన మరియు మచ్చలు ఉన్న ఆకులను తీసి దూరంగా మట్టిలో పాతిపెట్టండి.",
+            "2. పొలంలో ఎక్కువ నీరు నిలవకుండా కాలువలు శుభ్రంగా ఉంచండి.",
+            "3. సురక్షితమైన సేంద్రీయ రాగి మందును నీటిలో కలిపి సాయంత్రం పిచికారీ చేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "உருளைக்கிழங்கு",
+          "diseaseName": "உருளைக்கிழங்கு பின்பருவ கருகல் நோய்",
+          "shortNote": "இலைகளில் கருப்பு அழுகல் புள்ளிகள்",
+          "simpleWhy": "குளிரும் ஈரப்பதமும் அதிகமாகும்போது இந்தக் கருகல் நோய் வேகமாகப் பரவும்.",
+          "organicRemedies": [
+            "பாதுகாப்பான இயற்கைச் செம்பு (லிட்டருக்கு 1.5 கிராம்) லேசாகத் தெளிக்கவும்.",
+            "டிரைக்கோடெர்மா உயிர் உரத்தை வேர் அருகே இடவும்."
+          ],
+          "preventiveActions": [
+            "1. அழுகிய மற்றும் புள்ளி விழுந்த இலைகளைப் பறித்துத் தூரமாக மண்ணில் புதையுங்கள்.",
+            "2. வயலில் அதிகத் தண்ணீர் தேங்க விடாமல் வாய்க்காலைச் சுத்தமாக வையுங்கள்.",
+            "3. பாதுகாப்பான இயற்கைச் செம்பு மருந்தை நீரில் கலந்து மாலையில் தெளியுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Potato",
+          "diseaseName": "Potato Late Blight",
+          "shortNote": "Black rotting spots under leaves",
+          "simpleWhy": "Cool and wet weather causes black rot spots to spread quickly.",
+          "organicRemedies": [
+            "Spray safe natural copper (1.5g per litre of water) lightly in the evening.",
+            "Apply Trichoderma bio-wash around plant roots."
+          ],
+          "preventiveActions": [
+            "1. Pick off rotten spotted leaves and bury them deep away from the field.",
+            "2. Do not let extra water sit in the field — keep water drains clear.",
+            "3. Mix safe natural copper spray with water and spray the plants."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "rice_brown_spot",
+      "cropKey": "rice",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Mancozeb 75% WP",
+        "Propiconazole 25% EC"
+      ],
+      "defaultAffectedBox": {
+        "x": 28,
+        "y": 22,
+        "w": 44,
+        "h": 50
+      },
+      "localized": {
+        "bn": {
+          "cropName": "ধান",
+          "diseaseName": "ধানের বাদামি দাগ রোগ",
+          "shortNote": "ধান পাতায় তিলের মতো ছোট বাদামি দাগ",
+          "simpleWhy": "জমিতে পটাশ সারের অভাব ও আবহাওয়ার আর্দ্রতায় এই বাদামি দাগ হয়।",
+          "organicRemedies": [
+            "সিউডোমোনাস জৈব জল (১০ গ্রাম প্রতি লিটার জলে) স্প্রে করুন।",
+            "জৈব পটাশ ও ছাই মিশ্রণ গাছের গোড়ায় দিন।"
+          ],
+          "preventiveActions": [
+            "১. জমিতে পটাশ ও জৈব সার পরিমিত পরিমাণে দিন।",
+            "২. ক্ষেতে আগাছা পরিষ্কার রাখুন।",
+            "৩. সিউডোমোনাস জৈব স্প্রে বিকেলে পাতায় দিন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "धान",
+          "diseaseName": "धान का भूरा धब्बा रोग",
+          "shortNote": "धान की पत्ती पर तिल जैसे भूरे गोल धब्बे",
+          "simpleWhy": "मिट्टी में पोटाश की कमी और नमी से पत्तों पर यह भूरा धब्बा लगता है।",
+          "organicRemedies": [
+            "स्यूडोमोनास जैविक घोल (१० ग्राम प्रति लीटर पानी) छिड़कें।",
+            "जैविक पोटाश और गोबर की खाद खेत में डालें।"
+          ],
+          "preventiveActions": [
+            "१. खेत में सही मात्रा में पोटाश और जैविक खाद डालें।",
+            "२. मेड़ और क्यारी की घास साफ़ रखें।",
+            "३. शाम को स्यूडोमोनास जैविक घोल का छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "भात",
+          "diseaseName": "भातावरील तपकिरी ठिपके रोग",
+          "shortNote": "भाताच्या पानांवर तीळासारखे तपकिरी डाग",
+          "simpleWhy": "जमिनीत पालाशची कमतरता आणि ओलसरपणामुळे हे तपकिरी ठिपके पडतात.",
+          "organicRemedies": [
+            "स्युडोमोनास जैविक पावडर (१० ग्रॅम प्रति लिटर पाणी) फवारा.",
+            "राख आणि सेंद्रिय खत पिकास द्या."
+          ],
+          "preventiveActions": [
+            "१. पिकाला संतुलित पालाश आणि सेंद्रिय खत द्या.",
+            "२. शेतातील तण काढून टाका.",
+            "३. संध्याकाळी स्युडोमोनास फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "వరి",
+          "diseaseName": "వరి గోధుమ మచ్చ తెగులు",
+          "shortNote": "వరి ఆకులపై నువ్వుల గింజల్లాంటి గోధుమ మచ్చలు",
+          "simpleWhy": "పొలంలో పొటాష్ లోపం మరియు తేమ వల్ల ఈ గోధుమ మచ్చలు వస్తాయి.",
+          "organicRemedies": [
+            "సూడోమోనాస్ జీవ మందు (లీటర్ నీటికి 10 గ్రా.) పిచికారీ చేయండి.",
+            "సేంద్రీయ పొటాష్ ఎరువు వేయండి."
+          ],
+          "preventiveActions": [
+            "1. పొలంలో తగినంత పొటాష్ మరియు సేంద్రీయ ఎరువులు వేయండి.",
+            "2. కలుపు మొక్కలు లేకుండా శుభ్రం చేయండి.",
+            "3. సాయంత్రం సూడోమోనాస్ ద్రావణం చల్లండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "நெல்",
+          "diseaseName": "நெல் பழுப்புப் புள்ளி நோய்",
+          "shortNote": "நெல் இலையில் எள் போன்ற பழுப்புப் புள்ளிகள்",
+          "simpleWhy": "மண்ணில் பொட்டாஷ் சத்துக் குறைவாலும் ஈரப்பதத்தாலும் இந்தப் புள்ளிகள் வருகின்றன.",
+          "organicRemedies": [
+            "சூடோமோனாஸ் உயிர் மருந்து (லிட்டருக்கு 10 கிராம்) தெளிக்கவும்.",
+            "இயற்கை சாம்பல் மற்றும் தொழு உரம் இடவும்."
+          ],
+          "preventiveActions": [
+            "1. வயலில் சரியான அளவு பொட்டாஷ் மற்றும் இயற்கை உரம் இடவும்.",
+            "2. களைகளை நீக்கி வயலைச் சுத்தமாக வையுங்கள்.",
+            "3. மாலையில் சூடோமோனாஸ் கரைசல் தெளியுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Rice",
+          "diseaseName": "Rice Brown Spot",
+          "shortNote": "Small sesame-shaped brown spots on rice leaves",
+          "simpleWhy": "Low soil potash and damp weather cause brown spots on rice leaves.",
+          "organicRemedies": [
+            "Spray Pseudomonas bio-powder (10g per litre of water) on leaves.",
+            "Add organic potash or wood ash compost around roots."
+          ],
+          "preventiveActions": [
+            "1. Apply balanced organic potash fertilizer to strengthen the crop.",
+            "2. Keep paddy bunds free of weeds.",
+            "3. Spray Pseudomonas natural solution in the late afternoon."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "rice_bacterial_blight",
+      "cropKey": "rice",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Streptocycline + Copper Oxychloride"
+      ],
+      "defaultAffectedBox": {
+        "x": 26,
+        "y": 20,
+        "w": 46,
+        "h": 52
+      },
+      "localized": {
+        "bn": {
+          "cropName": "ধান",
+          "diseaseName": "ধানের পাতা ঝলসা (ব্যাকটেরিয়াল ব্লাইট)",
+          "shortNote": "পাতার কিনারা দিয়ে হলুদ হয়ে শুকিয়ে যাওয়া",
+          "simpleWhy": "দূষিত জল ও ঝোড়ো হাওয়ায় পাতার কিনারা দিয়ে এই রোগ দ্রুত ছড়ায়।",
+          "organicRemedies": [
+            "গরুর গোবর গুলে ছেঁকে (২০ গ্রাম প্রতি লিটার জল) স্প্রে করুন।",
+            "হালকা জৈব তামার জল ব্যবহার করুন।"
+          ],
+          "preventiveActions": [
+            "১. আপাতত ইউরিয়া সার দেওয়া বন্ধ রাখুন ও বাড়তি জল বের করে দিন।",
+            "২. পাশের খেত থেকে জল ঢোকা বন্ধ করুন।",
+            "৩. কৃষি বিজ্ঞানীর পরামর্শ না আসা পর্যন্ত নিরাপদ জৈব স্প্রে ব্যবহার করুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "धान",
+          "diseaseName": "धान का जीवाणु झुलसा रोग",
+          "shortNote": "पत्ती के किनारों से पीला होकर सूखना",
+          "simpleWhy": "तेज़ हवा और खेत के पानी से पत्तों के किनारों पर यह रोग फैलता है।",
+          "organicRemedies": [
+            "ताज़ा गोबर का छना हुआ घोल (२० ग्राम प्रति लीटर पानी) छिड़कें।",
+            "हल्का जैविक ताँबे का छिड़काव करें।"
+          ],
+          "preventiveActions": [
+            "१. अभी यूरिया खाद रोक दें और खेत का फालतू पानी बाहर निकालें।",
+            "२. दूसरे खेत से बहकर आने वाला पानी बंद करें।",
+            "३. वैज्ञानिक की सलाह तक सुरक्षित जैविक घोल का छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "भात",
+          "diseaseName": "भातावरील करपा (बॅक्टेरियल ब्लाईट)",
+          "shortNote": "पानांच्या कडा पिवळ्या होऊन वाळणे",
+          "simpleWhy": "जोरदार वारा आणि साचलेल्या पाण्यामुळे पानांच्या कडांपासून हा रोग पसरतो.",
+          "organicRemedies": [
+            "शेणाचे गाळलेले द्रावण (२० ग्रॅम प्रति लिटर पाणी) फवारा.",
+            "सुरक्षित सेंद्रिय तांब्याचे द्रावण वापरा."
+          ],
+          "preventiveActions": [
+            "१. युरिया खत थांबवा आणि शेतातील जादा पाणी बाहेर काढा.",
+            "२. शेजारच्या शेतातून पाणी येणे बंद करा.",
+            "३. तज्ज्ञांचा सल्ला मिळेपर्यंत सेंद्रिय फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "వరి",
+          "diseaseName": "వరి ఆకు ఎండు తెగులు",
+          "shortNote": "ఆకు అంచుల నుండి పసుపు రంగులోకి మారి ఎండిపోవడం",
+          "simpleWhy": "బలమైన గాలి మరియు నీటి ప్రవాహం వల్ల ఆకు అంచుల నుండి ఈ తెగులు వ్యాపిస్తుంది.",
+          "organicRemedies": [
+            "తాజా ఆవు పేడ వడపోసిన ద్రావణం (లీటర్ నీటికి 20 గ్రా.) చల్లండి.",
+            "సురక్షిత సేంద్రీయ రాగి ద్రావణం వాడండి."
+          ],
+          "preventiveActions": [
+            "1. యూరియా వేయడం ఆపి అదనపు నీరు బయటకు పంపండి.",
+            "2. పక్క పొలాల నుండి నీరు రాకుండా గట్లు కట్టండి.",
+            "3. అధికారి సలహా వచ్చేవరకు సురక్షిత సేంద్రీయ మందు వాడండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "நெல்",
+          "diseaseName": "நெல் பாக்டீரியா இலைக் கருகல்",
+          "shortNote": "இலை ஓரங்களில் மஞ்சளாகி காய்ந்து போதல்",
+          "simpleWhy": "பலத்த காற்றும் வயல் நீரும் சேரும்போது இலை ஓரங்களில் இந்த நோய் பரவுகிறது.",
+          "organicRemedies": [
+            "பசுஞ்சாணக் கரைசலை வடிகட்டி (லிட்டருக்கு 20 கிராம்) தெளிக்கவும்.",
+            "பாதுகாப்பான இயற்கைச் செம்புக் கரைசல் பயன்படுத்தவும்."
+          ],
+          "preventiveActions": [
+            "1. யூரியா உரத்தை நிறுத்தி அதிகத் தண்ணீரை வெளியேற்றுங்கள்.",
+            "2. பக்கத்து வயலில் இருந்து தண்ணீர் வருவதைத் தடுக்கவும்.",
+            "3. அதிகாரி பதில் வரும் வரை பாதுகாப்பான இயற்கை மருந்து தெளிக்கவும்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Rice",
+          "diseaseName": "Rice Bacterial Leaf Blight",
+          "shortNote": "Yellowing and drying along rice leaf edges",
+          "simpleWhy": "Strong wind and flowing field water spread this blight along leaf edges.",
+          "organicRemedies": [
+            "Spray strained fresh cow-dung slurry (20g per litre of water).",
+            "Use a light natural copper spray on affected rows."
+          ],
+          "preventiveActions": [
+            "1. Stop urea fertilizer and drain standing water from the paddy field.",
+            "2. Block water flowing in from neighboring sick fields.",
+            "3. Wait for the KVK officer confirmation before any strong spray."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "potato_early_blight",
+      "cropKey": "potato",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Mancozeb 75% WP",
+        "Azoxystrobin 23% SC"
+      ],
+      "defaultAffectedBox": {
+        "x": 28,
+        "y": 30,
+        "w": 38,
+        "h": 40
+      },
+      "localized": {
+        "bn": {
+          "cropName": "আলু",
+          "diseaseName": "আলুর আগাম ধসা রোগ",
+          "shortNote": "পাতায় গোল বলয়ের মতো বাদামি দাগ",
+          "simpleWhy": "বয়স্ক পাতায় ছত্রাক ও পুষ্টির অভাবে এই বাদামি গোল দাগ ধরে।",
+          "organicRemedies": [
+            "নিম তেল (৩ মি.লি. প্রতি লিটার জলে) পাতার দুদিকে স্প্রে করুন।",
+            "জৈব কম্পোস্ট সার দিয়ে গাছ সবল রাখুন।"
+          ],
+          "preventiveActions": [
+            "১. নিচের দিকের দাগ ধরা পুরোনো পাতাগুলো তুলে ফেলুন।",
+            "২. দুপুর রোদে নয়, সকালে বা বিকেলে গোড়ায় জল দিন।",
+            "৩. পরিষ্কার নিম তেল জলে গুলে স্প্রে করুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "आलू",
+          "diseaseName": "आलू का अगेती झुलसा रोग",
+          "shortNote": "पत्तों पर गोल छल्ले जैसे भूरे दाग",
+          "simpleWhy": "पुरानी पत्तियों में फफूँद और कमज़ोरी से यह गोल भूरे दाग आते हैं।",
+          "organicRemedies": [
+            "नीम तेल (३ मि.ली. प्रति लीटर पानी) पत्तों के दोनों तरफ़ छिड़कें।",
+            "अच्छी सड़ी गोबर खाद डालकर पौधे को मज़बूत बनाएँ।"
+          ],
+          "preventiveActions": [
+            "१. नीचे के दाग वाले पुराने पत्ते तोड़कर खेत से हटा दें।",
+            "२. पत्तों पर नहीं, केवल सुबह या शाम को जड़ में पानी दें।",
+            "३. साफ़ पानी में नीम तेल मिलाकर छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "बटाटा",
+          "diseaseName": "बटाट्याचा लवकर येणारा करपा",
+          "shortNote": "पानांवर गोल रिंगसारखे तपकिरी डाग",
+          "simpleWhy": "जुन्या पानांवर बुरशी आणि अन्नद्रव्य कमी पडल्याने हे तपकिरी डाग येतात.",
+          "organicRemedies": [
+            "कडुलिंब तेल (३ मि.ली. प्रति लिटर पाणी) पानांवर फवारा.",
+            "शेणखत किंवा सेंद्रिय खत देऊन पीक सशक्त ठेवा."
+          ],
+          "preventiveActions": [
+            "१. खालची डाग लागलेली जुनी पाने काढून टाका.",
+            "२. सकाळी किंवा संध्याकाळी फक्त मुळांजवळ पाणी द्या.",
+            "३. कडुलिंब तेलाची सुरक्षित फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "బంగాళాదుంప",
+          "diseaseName": "బంగాళాదుంప ఎర్లీ బ్లైట్ తెగులు",
+          "shortNote": "ఆకులపై గుండ్రని గోధుమ మచ్చలు",
+          "simpleWhy": "పాత ఆకులలో బూజు మరియు పోషకాల లోపం వల్ల ఈ గోధుమ మచ్చలు వస్తాయి.",
+          "organicRemedies": [
+            "వేప నూనె (లీటర్ నీటికి 3 మి.లీ.) ఆకులపై పిచికారీ చేయండి.",
+            "సేంద్రీయ ఎరువు వేసి మొక్కకు బలం ఇవ్వండి."
+          ],
+          "preventiveActions": [
+            "1. కింది భాగంలో మచ్చలు ఉన్న పాత ఆకులు తీసేయండి.",
+            "2. ఆకులపై కాకుండా ఉదయం లేదా సాయంత్రం మొదళ్ళకు నీరు పెట్టండి.",
+            "3. నీటిలో వేప నూనె కలిపి సురక్షితంగా చల్లండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "உருளைக்கிழங்கு",
+          "diseaseName": "உருளைக்கிழங்கு முன்பருவ கருகல் நோய்",
+          "shortNote": "இலைகளில் வட்டமான பழுப்புப் புள்ளிகள்",
+          "simpleWhy": "பழைய இலைகளில் பூஞ்சை மற்றும் சத்துக் குறைவால் இந்தப் பழுப்புப் புள்ளிகள் வருகின்றன.",
+          "organicRemedies": [
+            "வேப்ப எண்ணெய் (லிட்டருக்கு 3 மி.லி.) இலைகளின் இருபுறமும் தெளிக்கவும்.",
+            "நல்ல இயற்கை உரம் இட்டுச் செடியை வலுவாக்கவும்."
+          ],
+          "preventiveActions": [
+            "1. கீழே உள்ள புள்ளி விழுந்த பழைய இலைகளைப் பறித்து அகற்றவும்.",
+            "2. காலை அல்லது மாலையில் வேர் அருகே மட்டும் தண்ணீர் பாய்ச்சவும்.",
+            "3. நீரில் வேப்ப எண்ணெய் கலந்து தெளிக்கவும்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Potato",
+          "diseaseName": "Potato Early Blight",
+          "shortNote": "Round brown ring spots on older leaves",
+          "simpleWhy": "Weak older leaves catch this brown ring fungus when soil needs nutrients.",
+          "organicRemedies": [
+            "Spray neem oil (3ml per litre of water) on both sides of leaves.",
+            "Add well-rotted compost around roots to strengthen the plant."
+          ],
+          "preventiveActions": [
+            "1. Remove spotted lower leaves and keep them away from the crop.",
+            "2. Water at the roots in the morning instead of wetting the leaves.",
+            "3. Apply a gentle neem oil spray in the afternoon."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "rice_blast",
+      "cropKey": "rice",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Tricyclazole 75% WP",
+        "Isoprothiolane 40% EC"
+      ],
+      "defaultAffectedBox": {
+        "x": 30,
+        "y": 18,
+        "w": 44,
+        "h": 54
+      },
+      "localized": {
+        "bn": {
+          "cropName": "ধান",
+          "diseaseName": "ধানের ব্লাস্ট (ঝলসা) রোগ",
+          "shortNote": "ধান পাতায় চোখের মতো লম্বাটে দাগ",
+          "simpleWhy": "অতিরিক্ত ইউরিয়া সার আর রাতের শিশিরে ধান পাতায় এই ঝলসা রোগ আসে।",
+          "organicRemedies": [
+            "সিউডোমোনাস জৈব গুঁড়ো (১০ গ্রাম প্রতি লিটার জলে) স্প্রে করুন।",
+            "হালকা জৈব তামার মিশ্রণ পাতায় ব্যবহার করুন।"
+          ],
+          "preventiveActions": [
+            "১. আপাতত জমিতে ইউরিয়া সার দেওয়া বন্ধ রাখুন।",
+            "২. জমির আল পরিষ্কার রাখুন ও জল বেরিয়ে যাওয়ার পথ খোলা রাখুন।",
+            "৩. সিউডোমোনাস জৈব জল বিকেলে স্প্রে করুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "धान",
+          "diseaseName": "धान का झोंका (ब्लास्ट) रोग",
+          "shortNote": "धान की पत्ती पर आँख जैसे भूरे दाग",
+          "simpleWhy": "ज़्यादा यूरिया खाद और रात की ओस से धान के पत्तों पर यह दाग लग जाता है।",
+          "organicRemedies": [
+            "स्यूडोमोनास जैविक पाउडर (१० ग्राम प्रति लीटर पानी) छिड़कें।",
+            "हल्का जैविक ताँबे का छिड़काव करें।"
+          ],
+          "preventiveActions": [
+            "१. अभी खेत में यूरिया खाद डालना तुरंत रोक दें।",
+            "२. मेड़ की घास साफ़ रखें ताकि हवा ठीक से चले।",
+            "३. शाम को स्यूडोमोनास जैविक घोल का छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "भात",
+          "diseaseName": "भातावरील करपा (ब्लास्ट) रोग",
+          "shortNote": "पानांवर डोळ्यासारखे लांबट डाग",
+          "simpleWhy": "जास्त युरिया खत आणि रात्रीच्या दवामुळे भातावर हा करपा येतो.",
+          "organicRemedies": [
+            "स्युडोमोनास जैविक पावडर (१० ग्रॅम प्रति लिटर पाणी) फवारा.",
+            "कडुलिंब अर्काची सुरक्षित फवारणी करा."
+          ],
+          "preventiveActions": [
+            "१. सध्या भातशेतात युरिया खत देणे थांबवा.",
+            "२. बांधावरचे तण काढून हवा खेळती ठेवा.",
+            "३. संध्याकाळी स्युडोमोनासचे द्रावण फवारा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "వరి",
+          "diseaseName": "వరి అగ్గి తెగులు",
+          "shortNote": "వరి ఆకులపై కంటి ఆకారంలో మచ్చలు",
+          "simpleWhy": "ఎక్కువ యూరియా ఎరువు మరియు రాత్రి మంచు వల్ల ఈ తెగులు త్వరగా వస్తుంది.",
+          "organicRemedies": [
+            "సూడోమోనాస్ జీవ మందు (లీటర్ నీటికి 10 గ్రా.) పిచికారీ చేయండి.",
+            "సేంద్రీయ రాగి ద్రావణాన్ని తేలికగా వాడండి."
+          ],
+          "preventiveActions": [
+            "1. పొలంలో యూరియా వేయడం వెంటనే ఆపండి.",
+            "2. గట్లపై కలుపు తీసి గాలి బాగా తగిలేలా చూడండి.",
+            "3. సాయంత్రం సూడోమోనాస్ ద్రావణం పిచికారీ చేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "நெல்",
+          "diseaseName": "நெல் குலைநோய்",
+          "shortNote": "நெல் இலையில் கண் வடிவப் புள்ளிகள்",
+          "simpleWhy": "அதிக யூரியா உரமும் இரவுப் பனியும் சேரும்போது நெல்லில் இந்த நோய் வருகிறது.",
+          "organicRemedies": [
+            "சூடோமோனாஸ் உயிர் மருந்து (லிட்டருக்கு 10 கிராம்) தெளிக்கவும்.",
+            "பாதுகாப்பான இயற்கைச் செம்புக் கரைசல் தெளிக்கவும்."
+          ],
+          "preventiveActions": [
+            "1. வயலில் யூரியா உரம் போடுவதை உடனே நிறுத்துங்கள்.",
+            "2. வரப்புப் புற்களை வெட்டி வயலில் காற்றோட்டம் வையுங்கள்.",
+            "3. மாலையில் சூடோமோனாஸ் உயிர் மருந்து தெளியுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Rice",
+          "diseaseName": "Rice Blast",
+          "shortNote": "Eye-shaped grey-brown spots on rice leaves",
+          "simpleWhy": "Too much urea fertilizer and cool night dew help this leaf fungus spread.",
+          "organicRemedies": [
+            "Spray Pseudomonas bio-powder (10g per litre of water) on leaves.",
+            "Use a gentle natural copper wash if spots spread."
+          ],
+          "preventiveActions": [
+            "1. Stop adding urea fertilizer to the paddy field right away.",
+            "2. Clear weeds on field bunds so air flows freely.",
+            "3. Spray Pseudomonas natural solution in the late afternoon."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "tomato_leaf_curl",
+      "cropKey": "tomato",
+      "symptomCategory": "leaf_curl",
+      "quarantinePestFlag": true,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Imidacloprid 17.8% SL",
+        "Thiamethoxam 25% WG"
+      ],
+      "defaultAffectedBox": {
+        "x": 22,
+        "y": 22,
+        "w": 52,
+        "h": 52
+      },
+      "localized": {
+        "bn": {
+          "cropName": "টমেটো",
+          "diseaseName": "টমেটোর পাতা কোঁকড়ানো ভাইরাস",
+          "shortNote": "নতুন পাতা কুঁকড়ে ও হলুদ হয়ে যাচ্ছে",
+          "simpleWhy": "ছোট সাদা মাছি পোকা পাতার রস খেয়ে এই ভাইরাস এক গাছ থেকে অন্য গাছে ছড়ায়।",
+          "organicRemedies": [
+            "নিম তেল (৩ মি.লি. প্রতি লিটার জলে) পাতার নিচে স্প্রে করুন।",
+            "ক্ষেতে হলুদ আঠালো ফাঁদ লাগিয়ে সাদা মাছি ধরুন।"
+          ],
+          "preventiveActions": [
+            "১. খুব কুঁকড়ে যাওয়া নষ্ট গাছটি তুলে মাটিতে পুঁতে দিন যাতে আর না ছড়ায়।",
+            "২. পাতার নিচে ভালো করে নিম তেল স্প্রে করুন।",
+            "৩. বিঘা প্রতি ৬-৮টি হলুদ আঠালো কাগজ মাঠে লাগান।"
+          ],
+          "quarantineNote": "সতর্কতা: এটি পাশের গাছে ছড়াতে পারে — আক্রান্ত চারা আলাদা করুন।"
+        },
+        "hi": {
+          "cropName": "टमाटर",
+          "diseaseName": "टमाटर पत्ता मरोड़ (लीफ़ कर्ल) रोग",
+          "shortNote": "नए पत्ते मुड़कर छोटे और पीले हो रहे हैं",
+          "simpleWhy": "छोटी सफ़ेद मक्खी रस चूसकर यह बीमारी एक पौधे से दूसरे में फैलाती है।",
+          "organicRemedies": [
+            "नीम तेल (३ मि.ली. प्रति लीटर पानी) पत्तों के नीचे छिड़कें।",
+            "सफ़ेद मक्खी पकड़ने के लिए पीले चिपचिपे कार्ड लगाएँ।"
+          ],
+          "preventiveActions": [
+            "१. बहुत मुड़े हुए बीमार पौधे को उखाड़कर खेत से दूर दबा दें।",
+            "२. पत्तों के नीचे अच्छी तरह नीम तेल का छिड़काव करें।",
+            "३. खेत में जगह-जगह पीले चिपचिपे फंदे लगाएँ।"
+          ],
+          "quarantineNote": "चेतावनी: यह रोग तेज़ी से फैल सकता है — बीमार पौधा अलग करें।"
+        },
+        "mr": {
+          "cropName": "टोमॅटो",
+          "diseaseName": "टोमॅटोवरील पानगूळ (लीफ कर्ल) रोग",
+          "shortNote": "नवीन पाने गोळा होऊन पिवळी पडत आहेत",
+          "simpleWhy": "पांढरी माशी पानांचा रस शोषून हा विषाणू दुसऱ्या झाडांवर पसरवते.",
+          "organicRemedies": [
+            "कडुलिंब तेल (३ मि.ली. प्रति लिटर पाणी) पानांच्या खालून फवारा.",
+            "पांढरी माशी पकडण्यासाठी पिवळे चिकट सापळे लावा."
+          ],
+          "preventiveActions": [
+            "१. जास्त वाकलेले रोगट झाड उपटून शेताबाहेर गाडून टाका.",
+            "२. पानांच्या खालच्या बाजूला कडुलिंब तेल फवारा.",
+            "३. शेतात पिवळे चिकट सापळे लावा."
+          ],
+          "quarantineNote": "सतर्कता: हा रोग आजूबाजूच्या पिकांत पसरू शकतो — तज्ज्ञांना कळवले आहे."
+        },
+        "te": {
+          "cropName": "టమాటా",
+          "diseaseName": "టమాటా ఆకు ముడత తెగులు",
+          "shortNote": "కొత్త ఆకులు ముడుచుకుని పసుపుగా మారుతున్నాయి",
+          "simpleWhy": "తెల్ల దోమ ఆకుల రసం పీల్చి ఈ వైరస్‌ను ఇతర మొక్కలకు వ్యాపింపజేస్తుంది.",
+          "organicRemedies": [
+            "వేప నూనె (లీటర్ నీటికి 3 మి.లీ.) ఆకుల అడుగున పిచికారీ చేయండి.",
+            "తెల్ల దోమను పట్టుకోవడానికి పసుపు రంగు జిగురు అట్టలు పెట్టండి."
+          ],
+          "preventiveActions": [
+            "1. బాగా ముడుచుకున్న మొక్కలను తీసి పొలం బయట పాతిపెట్టండి.",
+            "2. ఆకుల కింది భాగంలో వేప నూనె బాగా చల్లండి.",
+            "3. పొలంలో పసుపు జిగురు అట్టలు కట్టండి."
+          ],
+          "quarantineNote": "హెచ్చరిక: ఇది త్వరగా వ్యాపించే తెగులు — పాడైన మొక్కను వేరు చేయండి."
+        },
+        "ta": {
+          "cropName": "தக்காளி",
+          "diseaseName": "தக்காளி இலைச் சுருட்டு நோய்",
+          "shortNote": "புது இலைகள் சுருண்டு மஞ்சளாகின்றன",
+          "simpleWhy": "வெள்ளை ஈ இலைச் சாற்றை உறிஞ்சி இந்த நோயை மற்ற செடிகளுக்குப் பரப்புகிறது.",
+          "organicRemedies": [
+            "வேப்ப எண்ணெய் (லிட்டருக்கு 3 மி.லி.) இலைக்குக் கீழே தெளிக்கவும்.",
+            "வெள்ளை ஈயைப் பிடிக்க மஞ்சள் ஒட்டும் அட்டைகளை வயலில் வைக்கவும்."
+          ],
+          "preventiveActions": [
+            "1. மிகவும் சுருண்ட செடியை வேரோடு பிடுங்கிப் பூமியில் புதையுங்கள்.",
+            "2. இலைகளின் அடிப்பகுதியில் நன்கு வேப்ப எண்ணெய் தெளியுங்கள்.",
+            "3. வயலில் மஞ்சள் ஒட்டும் பொறிகளைக் கட்டுங்கள்."
+          ],
+          "quarantineNote": "எச்சரிக்கை: இது வேகமாகப் பரவும் — பாதிக்கப்பட்ட செடியை உடனே அகற்றவும்."
+        },
+        "en": {
+          "cropName": "Tomato",
+          "diseaseName": "Tomato Leaf Curl Virus",
+          "shortNote": "New leaves curl tightly and turn yellow",
+          "simpleWhy": "Tiny whiteflies carry this virus from sick plants to healthy ones.",
+          "organicRemedies": [
+            "Spray neem oil (3ml per litre of water) underneath the leaves.",
+            "Hang yellow sticky traps around the field to catch whiteflies."
+          ],
+          "preventiveActions": [
+            "1. Pull out badly curled plants and bury them so the virus does not spread.",
+            "2. Wash the underside of leaves with neem oil spray.",
+            "3. Place yellow sticky cards between tomato rows."
+          ],
+          "quarantineNote": "Spread Alert: Isolate sick plants immediately to protect nearby rows."
+        }
+      }
+    },
+    {
+      "id": "tomato_fruit_borer",
+      "cropKey": "tomato",
+      "plantPart": "fruit",
+      "symptomCategory": "insects",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Flubendiamide 39.35% SC",
+        "Chlorantraniliprole 18.5% SC"
+      ],
+      "defaultAffectedBox": {
+        "x": 28,
+        "y": 24,
+        "w": 42,
+        "h": 44
+      },
+      "localized": {
+        "bn": {
+          "cropName": "টমেটো",
+          "diseaseName": "টমেটোর ফল ছিদ্রকারী পোকা",
+          "shortNote": "ফলের গায়ে গোল ছিদ্র ও ভেতরে পচা দাগ",
+          "simpleWhy": "ছোট শুঁয়োপোকা টমেটোর ফল ফুটো করে ভেতরের শাঁস খেয়ে নষ্ট করে।",
+          "organicRemedies": [
+            "বিঘা প্রতি ৫টি ফেরোমন ফাঁদ ও পাখি বসার খুঁটি (টি-আকৃতির) বসান।",
+            "নিম তেল (৩ মি.লি. প্রতি লিটার জলে) বিকেলে ফল ও ফুলে স্প্রে করুন।"
+          ],
+          "preventiveActions": [
+            "১. পোকা খাওয়া ছিদ্রযুক্ত টমেটো তুলে দূরে মাটিতে পুঁতে দিন।",
+            "২. ক্ষেতের চারপাশে গাঁদা ফুলের চারা লাগালে পোকা টমেটোতে কম আসে।",
+            "৩. বিকেলে পরিষ্কার নিম তেল জলে গুলে স্প্রে করুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "टमाटर",
+          "diseaseName": "टमाटर फल छेदक इल्ली",
+          "shortNote": "टमाटर के फल में गोल छेद और अंदर सड़न",
+          "simpleWhy": "हरी इल्ली टमाटर के फल में छेद करके अंदर से उसे खा जाती है।",
+          "organicRemedies": [
+            "खेत में ५ फेरोमोन फंदे और पक्षियों के बैठने के लिए लकड़ी के डंडे लगाएँ।",
+            "नीम तेल (३ मि.ली. प्रति लीटर पानी) शाम को फलों और फूलों पर छिड़कें।"
+          ],
+          "preventiveActions": [
+            "१. छेद वाले सड़े टमाटर तोड़कर खेत से दूर गड्ढे में दबा दें।",
+            "२. खेत की मेड़ पर गेंदे के फूल लगाने से यह इल्ली कम आती है।",
+            "३. शाम के समय नीम तेल का सुरक्षित छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "टोमॅटो",
+          "diseaseName": "टोमॅटोवरील फळ पोखरणारी अळी",
+          "shortNote": "फळावर गोल छिद्र आणि आत कुजलेला भाग",
+          "simpleWhy": "अळी टोमॅटोच्या फळाला छिद्र पाडून आतून फळ खाऊन टाकते.",
+          "organicRemedies": [
+            "शेतात ५ कामगंध सापळे आणि पक्ष्यांना बसण्यासाठी काठ्या लावा.",
+            "कडुलिंब तेल (३ मि.ली. प्रति लिटर पाणी) संध्याकाळी फळांवर फवारा."
+          ],
+          "preventiveActions": [
+            "१. अळीने पोखरलेली फळे तोडून शेताबाहेर खड्ड्यात पुरून टाका.",
+            "२. शेताच्या कडेने झेंडूची झाडे लावल्यास अळीचा प्रादुर्भाव कमी होतो.",
+            "३. संध्याकाळी कडुलिंब तेलाची सुरक्षित फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "టమాటా",
+          "diseaseName": "టమాటా కాయ తొలుచు పురుగు",
+          "shortNote": "కాయపై గుండ్రని రంధ్రం మరియు లోపల కుళ్ళు",
+          "simpleWhy": "పచ్చ పురుగు టమాటా కాయకు రంధ్రం చేసి లోపల తిని పాడుచేస్తుంది.",
+          "organicRemedies": [
+            "పొలంలో 5 లింగాకర్షక బుట్టలు మరియు పక్షులు వాలడానికి కర్రలు పెట్టండి.",
+            "వేప నూనె (లీటర్ నీటికి 3 మి.లీ.) సాయంత్రం కాయలపై పిచికారీ చేయండి."
+          ],
+          "preventiveActions": [
+            "1. పురుగు తొలిచిన కాయలను కోసి పొలం బయట పాతిపెట్టండి.",
+            "2. పొలం చుట్టూ బంతి పూల మొక్కలు వేస్తే పురుగులు తగ్గుతాయి.",
+            "3. సాయంత్రం వేళ సురక్షిత వేప నూనె పిచికారీ చేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "தக்காளி",
+          "diseaseName": "தக்காளி பழத் துளைப்பான் புழு",
+          "shortNote": "பழத்தில் வட்டமான துளை மற்றும் உள்ளே அழுகல்",
+          "simpleWhy": "பச்சைப் புழு தக்காளிப் பழத்தில் துளையிட்டு உள்ளே இருந்து தின்று விடுகிறது.",
+          "organicRemedies": [
+            "வயலில் 5 இனக்கவர்ச்சிப் பொறிகள் மற்றும் பறவை அமரும் குச்சிகள் வையுங்கள்.",
+            "வேப்ப எண்ணெய் (லிட்டருக்கு 3 மி.லி.) மாலையில் பழங்களில் தெளியுங்கள்."
+          ],
+          "preventiveActions": [
+            "1. புழு துளைத்த பழங்களைப் பறித்துத் தோட்டத்திற்கு வெளியே புதையுங்கள்.",
+            "2. வயல் ஓரங்களில் செண்டுமல்லி செடி வைத்தால் புழுத் தாக்குதல் குறையும்.",
+            "3. மாலையில் பாதுகாப்பான வேப்ப எண்ணெய் தெளியுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Tomato",
+          "diseaseName": "Tomato Fruit Borer",
+          "shortNote": "Round holes bored into tomato fruits",
+          "simpleWhy": "Caterpillars bore small holes into green and ripe tomatoes to feed inside.",
+          "organicRemedies": [
+            "Install 5 pheromone traps per acre and T-shaped wooden bird perches.",
+            "Spray neem oil (3ml per litre of water) on fruits and flowers in the evening."
+          ],
+          "preventiveActions": [
+            "1. Pluck bored fruits and bury them deep outside the field.",
+            "2. Plant marigold flowers along field borders to trap moths.",
+            "3. Spray safe neem oil in the late afternoon."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "tomato_blossom_end_rot",
+      "cropKey": "tomato",
+      "plantPart": "fruit",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": false,
+      "restrictedChemicalPesticides": [],
+      "defaultAffectedBox": {
+        "x": 26,
+        "y": 46,
+        "w": 44,
+        "h": 42
+      },
+      "localized": {
+        "bn": {
+          "cropName": "টমেটো",
+          "diseaseName": "টমেটোর নিচে কালো পচা (ক্যালসিয়াম অভাব)",
+          "shortNote": "টমেটোর নিচের অংশ কালো ও চ্যাপ্টা হয়ে পচে যাওয়া",
+          "simpleWhy": "জমিতে অনিয়মিত জল ও ক্যালসিয়ামের অভাবে ফলের নিচের অংশ কালো হয়ে যায়—এটি ছোঁয়াচে রোগ নয়।",
+          "organicRemedies": [
+            "এক লিটার জলে ৩ গ্রাম চুন বা ডিমের খোসা গুঁড়ো মিশিয়ে গোড়ায় দিন।",
+            "মাটিতে খড় বা শুকনো পাতার আচ্ছাদন (মালচিং) দিন।"
+          ],
+          "preventiveActions": [
+            "১. খেতে একদিন খুব শুকনো ও একদিন বেশি জল দেবেন না—নিয়মিত হালকা জল দিন।",
+            "২. পচা ফলগুলো তুলে ফেলে দিলে নতুন ভালো ফল বাড়বে।",
+            "৩. গাছের গোড়ায় চুন বা জৈব ক্যালসিয়াম ও কম্পোস্ট দিন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "टमाटर",
+          "diseaseName": "टमाटर के नीचे काला सड़न (कैल्शियम की कमी)",
+          "shortNote": "टमाटर के निचले हिस्से का काला और चपटा होकर सड़ना",
+          "simpleWhy": "खेत में कभी सूखा और कभी ज़्यादा पानी देने से फल को कैल्शियम नहीं मिल पाता—यह कोई बीमारी नहीं है।",
+          "organicRemedies": [
+            "जड़ के पास हल्का चूना या जैविक कैल्शियम और गोबर की खाद डालें।",
+            "पौधे के नीचे सूखी घास या पुआल बिछाएँ ताकि नमी बनी रहे।"
+          ],
+          "preventiveActions": [
+            "१. खेत में एक जैसा हल्का पानी दें—मिट्टी को ज़्यादा सूखने न दें।",
+            "२. नीचे से काले हुए फल तोड़ दें ताकि नए फल अच्छे बढ़ें।",
+            "३. मिट्टी में जड़ के पास कैल्शियम युक्त जैविक खाद डालें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "टोमॅटो",
+          "diseaseName": "टोमॅटोच्या खालच्या भागाची काळी कुज (कॅल्शियम कमतरता)",
+          "shortNote": "फळाचा खालचा भाग काळा व सपाट होऊन कुजणे",
+          "simpleWhy": "पाणी कमी-जास्त झाल्यामुळे फळाला कॅल्शियम मिळत नाही—हा संसर्गजन्य रोग नाही.",
+          "organicRemedies": [
+            "झाडांच्या मुळांजवळ थोडा चुना किंवा सेंद्रिय कॅल्शियम खत द्या.",
+            "मातीवर वाळलेल्या गवताचे आच्छादन करा."
+          ],
+          "preventiveActions": [
+            "१. पिकाला नियमित व समप्रमाणात पाणी द्या.",
+            "२. खालून काळी पडलेली फळे काढून टाका.",
+            "३. मुळांजवळ कंपोस्ट आणि कॅल्शियमयुक्त खत द्या."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "టమాటా",
+          "diseaseName": "టమాటా అడుగు కుళ్ళు (కాల్షియం లోపం)",
+          "shortNote": "టమాటా కాయ అడుగు భాగం నల్లగా కుళ్ళిపోవడం",
+          "simpleWhy": "నీరు సక్రమంగా పెట్టకపోవడం వల్ల కాయకు కాల్షియం అందక అడుగు భాగం నల్లబడుతుంది.",
+          "organicRemedies": [
+            "మొక్క మొదట్లో కొద్దిగా సున్నం లేదా సేంద్రీయ కాల్షియం ఎరువు వేయండి.",
+            "నేలపై ఎండు గడ్డి కప్పి తేమ నిలబడేలా చూడండి."
+          ],
+          "preventiveActions": [
+            "1. పొలంలో ఒకే విధంగా క్రమం తప్పకుండా తేలికపాటి నీరు పెట్టండి.",
+            "2. అడుగున నల్లబడిన కాయలను తీసేస్తే కొత్త కాయలు బాగా పెరుగుతాయి.",
+            "3. సేంద్రీయ ఎరువు మరియు కాల్షియం వేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "தக்காளி",
+          "diseaseName": "தக்காளி அடி அழுகல் (சுண்ணாம்புச் சத்து குறைபாடு)",
+          "shortNote": "பழத்தின் அடிப்பாகம் கருகித் தட்டையாக அழுகுதல்",
+          "simpleWhy": "சீரற்ற நீர் பாய்ச்சுவதால் பழத்திற்குச் சுண்ணாம்புச் சத்து கிடைக்காமல் அடிப்பாகம் கருகுகிறது.",
+          "organicRemedies": [
+            "செடியின் வேர் அருகே சிறிது சுண்ணாம்பு அல்லது இயற்கை கால்சியம் உரம் இடவும்.",
+            "மண்ணின் ஈரப்பதம் காக்க உலர்ந்த வைக்கோல் போர்த்தவும்."
+          ],
+          "preventiveActions": [
+            "1. வயலுக்குச் சீரான அளவில் தொடர்ந்து தண்ணீர் பாய்ச்சவும்.",
+            "2. கருகிய பழங்களைப் பறித்து அகற்றினால் புதிய காய்கள் நன்கு வளரும்.",
+            "3. மண்ணில் இயற்கை உரம் மற்றும் கால்சியம் சத்து சேர்க்கவும்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Tomato",
+          "diseaseName": "Tomato Blossom End Rot",
+          "shortNote": "Dark sunken leathery rot at the bottom of the fruit",
+          "simpleWhy": "Uneven watering stops calcium from reaching the fruit tip—this is a nutrient gap, not a spreading germ.",
+          "organicRemedies": [
+            "Mix agricultural lime or crushed eggshell compost into the root zone.",
+            "Spread dry straw mulch around plants to keep soil moisture steady."
+          ],
+          "preventiveActions": [
+            "1. Water evenly on a steady schedule—avoid letting soil swing from bone-dry to soaked.",
+            "2. Pick off affected bottom-rotted fruits so healthy fruits grow strong.",
+            "3. Add compost and calcium-rich organic matter near the roots."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "tomato_fruit_late_blight",
+      "cropKey": "tomato",
+      "plantPart": "fruit",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Metalaxyl 8% + Mancozeb 64% WP",
+        "Azoxystrobin 23% SC"
+      ],
+      "defaultAffectedBox": {
+        "x": 24,
+        "y": 22,
+        "w": 48,
+        "h": 48
+      },
+      "localized": {
+        "bn": {
+          "cropName": "টমেটো",
+          "diseaseName": "টমেটো ফলের নাবি ধসা রোগ",
+          "shortNote": "ফলের গায়ে শক্ত বাদামি ও জলে ভেজা পচা দাগ",
+          "simpleWhy": "ভেজা ও ঠান্ডা আবহাওয়ায় ছত্রাক টমেটোর ফল ও পাতায় দ্রুত ছড়ায়।",
+          "organicRemedies": [
+            "নিরাপদ জৈব তামার জল (১.৫ গ্রাম প্রতি লিটার জলে) বিকেলে স্প্রে করুন।",
+            "গাছের গোড়ায় বাড়তি পাতা ছেঁটে আলো-বাতাস ঢোকার ব্যবস্থা করুন।"
+          ],
+          "preventiveActions": [
+            "১. দাগ ধরা ফল ও পাতা তুলে দূরে মাটিতে পুঁতে দিন।",
+            "২. ক্ষেতে বাড়তি জল জমতে দেবেন না ও ফলের গায়ে জল ছিটাবেন না।",
+            "৩. নিরাপদ জৈব তামার স্প্রে হালকা করে দিন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "टमाटर",
+          "diseaseName": "टमाटर के फल का झुलसा रोग",
+          "shortNote": "फल पर सख़्त भूरे और पानी से भीगे सड़ने वाले धब्बे",
+          "simpleWhy": "नमी और ठंड बढ़ने पर फफूँद टमाटर के फल और पत्तों को खराब करती है।",
+          "organicRemedies": [
+            "सुरक्षित जैविक ताँबे का घोल (१.५ ग्राम प्रति लीटर पानी) शाम को छिड़कें।",
+            "नीचे की पुरानी पत्तियाँ हटाएँ ताकि फलों को हवा और धूप मिले।"
+          ],
+          "preventiveActions": [
+            "१. दाग वाले सड़े फल और पत्ते तोड़कर खेत से दूर गड्ढे में दबा दें।",
+            "२. खेत में पानी न रुकने दें और फलों पर पानी न डालें।",
+            "३. शाम को सुरक्षित जैविक ताँबे का छिड़काव करें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "टोमॅटो",
+          "diseaseName": "टोमॅटो फळावरील उशिरा येणारा करपा",
+          "shortNote": "फळावर कठीण तपकिरी व ओलसर कुजणारे डाग",
+          "simpleWhy": "ओलसर व थंड हवामानामुळे बुरशी टोमॅटोच्या फळांवर पसरते.",
+          "organicRemedies": [
+            "सुरक्षित सेंद्रिय तांबे (१.५ ग्रॅम प्रति लिटर पाणी) संध्याकाळी फवारा.",
+            "खालची पाने कमी करून हवा खेळती ठेवा."
+          ],
+          "preventiveActions": [
+            "१. डाग लागलेली फळे व पाने तोडून शेताबाहेर पुरून टाका.",
+            "२. शेतात पाणी साचू देऊ नका.",
+            "३. सुरक्षित सेंद्रिय तांब्याची फवारणी करा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "టమాటా",
+          "diseaseName": "టమాటా కాయ లేట్ బ్లైట్ తెగులు",
+          "shortNote": "కాయపై గట్టి గోధుమ రంగు కుళ్ళు మచ్చలు",
+          "simpleWhy": "చల్లని తేమ వాతావరణంలో బూజు టమాటా కాయలపై త్వరగా వ్యాపిస్తుంది.",
+          "organicRemedies": [
+            "సురక్షిత సేంద్రీయ రాగి ద్రావణం (లీటర్ నీటికి 1.5 గ్రా.) సాయంత్రం చల్లండి.",
+            "కింది ఆకులు కత్తిరించి గాలి, వెలుతురు తగిలేలా చూడండి."
+          ],
+          "preventiveActions": [
+            "1. మచ్చలు ఉన్న కాయలను కోసి పొలం బయట పాతిపెట్టండి.",
+            "2. పొలంలో నీరు నిలవకుండా చూడండి.",
+            "3. సురక్షిత సేంద్రీయ రాగి మందును పిచికారీ చేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "தக்காளி",
+          "diseaseName": "தக்காளி பழப் பின்பருவ கருகல் நோய்",
+          "shortNote": "பழத்தின் மேல் கடினமான பழுப்பு அழுகல் புள்ளிகள்",
+          "simpleWhy": "குளிரும் ஈரப்பதமும் அதிகமாகும்போது பூஞ்சை தக்காளிப் பழங்களைத் தாக்குகிறது.",
+          "organicRemedies": [
+            "பாதுகாப்பான இயற்கைச் செம்பு (லிட்டருக்கு 1.5 கிராம்) மாலையில் தெளிக்கவும்.",
+            "கீழ் இலைகளை அகற்றி காற்றோட்டம் அதிகரிக்கவும்."
+          ],
+          "preventiveActions": [
+            "1. புள்ளி விழுந்த பழங்களைப் பறித்துத் தூரமாகப் புதையுங்கள்.",
+            "2. வயலில் தண்ணீர் தேங்க விடாதீர்கள்.",
+            "3. பாதுகாப்பான இயற்கைச் செம்பு மருந்து தெளியுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Tomato",
+          "diseaseName": "Tomato Late Blight on Fruit",
+          "shortNote": "Firm dark brown greasy patches on tomato fruit",
+          "simpleWhy": "Cool, damp weather lets blight fungus rot both leaves and tomato fruits.",
+          "organicRemedies": [
+            "Spray safe natural copper (1.5g per litre of water) in the evening.",
+            "Trim crowded lower leaves so sun and air dry the fruits."
+          ],
+          "preventiveActions": [
+            "1. Remove blighted fruits and leaves and bury them outside the field.",
+            "2. Keep drains clear and water only at the soil base.",
+            "3. Apply a light natural copper spray on healthy fruits."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "tomato_anthracnose",
+      "cropKey": "tomato",
+      "plantPart": "fruit",
+      "symptomCategory": "blight_spots",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Mancozeb 75% WP",
+        "Carbendazim 50% WP"
+      ],
+      "defaultAffectedBox": {
+        "x": 30,
+        "y": 26,
+        "w": 40,
+        "h": 42
+      },
+      "localized": {
+        "bn": {
+          "cropName": "টমেটো",
+          "diseaseName": "টমেটোর অ্যানথ্রাকনোজ (গোল পচা দাগ)",
+          "shortNote": "পাকা ফলের গায়ে গোল গর্তের মতো নরম কালো দাগ",
+          "simpleWhy": "পাকা টমেটো মাটির সংস্পর্শে এলে বা বৃষ্টির ছাঁটে এই গোল পচা দাগ হয়।",
+          "organicRemedies": [
+            "বাঁশের খুঁটি দিয়ে টমেটো গাছ উপরে তুলে দিন যাতে ফল মাটিতে না লাগে।",
+            "ট্রাইকোডার্মা বা জৈব তামার জল হালকা করে স্প্রে করুন।"
+          ],
+          "preventiveActions": [
+            "১. দাগ ধরা পাকা ফলগুলো আলাদা করে সরিয়ে ফেলুন।",
+            "২. মাটির উপরে শুকনো খড় বিছিয়ে দিন।",
+            "৩. গাছ খুঁটির সাথে বেঁধে মাটি থেকে উঁচুতে রাখুন।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "टमाटर",
+          "diseaseName": "टमाटर का एंथ्रेक्नोज़ (गोल सड़न धब्बा)",
+          "shortNote": "पके टमाटर पर गोल धँसा हुआ नरम काला दाग",
+          "simpleWhy": "पका फल मिट्टी को छूने या बारिश की छींटों से गोल धँसकर सड़ने लगता है।",
+          "organicRemedies": [
+            "बाँस या लकड़ी के सहारे पौधे को ऊपर बाँधें ताकि फल मिट्टी से न लगें।",
+            "ट्राइकोडर्मा या सुरक्षित जैविक ताँबे का हल्का छिड़काव करें।"
+          ],
+          "preventiveActions": [
+            "१. गोल धब्बे वाले पके फल तुरंत तोड़कर अलग कर दें।",
+            "२. पौधे के नीचे सूखी घास या पुआल बिछाएँ।",
+            "३. फल को मिट्टी से दूर रखने के लिए पौधे को सहारा दें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "टोमॅटो",
+          "diseaseName": "टोमॅटोवरील अँथ्रॅकनोज (गोल खोलगट डाग)",
+          "shortNote": "पिकलेल्या फळावर गोल खोलगट मऊ काळा डाग",
+          "simpleWhy": "पिकलेले फळ मातीला टेकल्यास किंवा पावसाच्या थेंबांनी हे गोल डाग पडतात.",
+          "organicRemedies": [
+            "काठ्यांचा आधार देऊन झाड वर बांधा जेणेकरून फळे मातीला लागणार नाहीत.",
+            "ट्रायकोडर्मा किंवा सेंद्रिय तांब्याची फवारणी करा."
+          ],
+          "preventiveActions": [
+            "१. डाग पडलेली फळे तात्काळ काढून टाका.",
+            "२. जमिनीवर वाळलेल्या गवताचे आच्छादन करा.",
+            "३. झाडांना आधार देऊन फळे मातीपासून वर ठेवा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "టమాటా",
+          "diseaseName": "టమాటా ఆంత్రాక్నోజ్ (గుండ్రని కుళ్ళు మచ్చ)",
+          "shortNote": "పండిన కాయపై గుండ్రని గుంటలాంటి మెత్తని మచ్చ",
+          "simpleWhy": "పండిన టమాటాలు నేలకు తగలడం వల్ల లేదా వాన చినుకుల వల్ల ఈ మచ్చ వస్తుంది.",
+          "organicRemedies": [
+            "కర్రలతో మొక్కలకు ఊతం కట్టి కాయలు నేలకు తగలకుండా ఉంచండి.",
+            "ట్రైకోడెర్మా లేదా సురక్షిత సేంద్రీయ రాగి ద్రావణం చల్లండి."
+          ],
+          "preventiveActions": [
+            "1. మచ్చలు వచ్చిన పండిన కాయలను వెంటనే వేరు చేయండి.",
+            "2. నేలపై ఎండు గడ్డి కప్పండి.",
+            "3. కాయలు నేలకు తగలకుండా మొక్కలను కర్రలకు కట్టండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "தக்காளி",
+          "diseaseName": "தக்காளி ஆந்த்ராக்னோஸ் (வட்ட அழுகல் புள்ளி)",
+          "shortNote": "பழுத்த பழத்தில் வட்டமான குழி போன்ற மென்மையான கருப்புப் புள்ளி",
+          "simpleWhy": "பழுத்த பழம் மண்ணில் படும்போதோ மழைச் சாரலிலோ இந்த வட்ட அழுகல் வருகிறது.",
+          "organicRemedies": [
+            "குச்சிகள் நட்டு செடியைக் கட்டி பழங்கள் மண்ணில் படாமல் தூக்கி வையுங்கள்.",
+            "டிரைக்கோடெர்மா அல்லது இயற்கைச் செம்பு லேசாகத் தெளியுங்கள்."
+          ],
+          "preventiveActions": [
+            "1. புள்ளி விழுந்த பழுத்த பழங்களை உடனே பறித்து அகற்றுங்கள்.",
+            "2. மண்ணின் மேல் உலர்ந்த வைக்கோல் பரப்புங்கள்.",
+            "3. செடிகளுக்குக் குச்சி ஊன்றுகோல் கொடுத்து உயர்த்தி வையுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Tomato",
+          "diseaseName": "Tomato Anthracnose",
+          "shortNote": "Circular sunken soft water-soaked spots on ripe tomatoes",
+          "simpleWhy": "Ripe fruits touching damp soil or splashed by rain catch this circular rot.",
+          "organicRemedies": [
+            "Stake tomato plants with bamboo sticks so fruits stay off the ground.",
+            "Apply a gentle Trichoderma or natural copper spray."
+          ],
+          "preventiveActions": [
+            "1. Harvest ripe fruits on time and remove spotted ones right away.",
+            "2. Mulch soil with dry straw to stop mud splashing.",
+            "3. Tie plants upright to keep fruits dry and clean."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    },
+    {
+      "id": "wheat_rust",
+      "cropKey": "wheat",
+      "symptomCategory": "rust_spots",
+      "quarantinePestFlag": true,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Propiconazole 25% EC",
+        "Tebuconazole 25.9% EC"
+      ],
+      "defaultAffectedBox": {
+        "x": 26,
+        "y": 20,
+        "w": 46,
+        "h": 50
+      },
+      "localized": {
+        "bn": {
+          "cropName": "গম",
+          "diseaseName": "গমের মরিচা (রাস্ট) রোগ",
+          "shortNote": "পাতায় লোহার মরিচার মতো কমলা-বাদামি গুঁড়ো",
+          "simpleWhy": "বাতাসে উড়ে আসা জীবাণু আর কুয়াশায় গম পাতায় এই কমলা মরিচা ধরে।",
+          "organicRemedies": [
+            "নিরাপদ সালফার গুঁড়ো (২ গ্রাম প্রতি লিটার জলে) বিকেলে স্প্রে করুন।",
+            "জৈব তামার হালকা স্প্রে ব্যবহার করুন।"
+          ],
+          "preventiveActions": [
+            "১. হলুদ-কমলা গুঁড়ো পাতা দেখা মাত্র মাঠের বাকি অংশ আলাদা নজরে রাখুন।",
+            "২. অতিরিক্ত জল সেচ দেবেন না, সকালের দিকে খেত দেখুন।",
+            "৩. নিরাপদ জৈব সালফার বা তামা স্প্রে করুন এবং কৃষি বিজ্ঞানীর ফোন পর্যন্ত অপেক্ষা করুন।"
+          ],
+          "quarantineNote": "সতর্কতা: বাতাসে দ্রুত ছড়ায় — কৃষি বিজ্ঞানীকে জানানো হয়েছে।"
+        },
+        "hi": {
+          "cropName": "गेहूँ",
+          "diseaseName": "गेहूँ का रतुआ (कंडुआ) रोग",
+          "shortNote": "पत्तों पर लोहे के जंग जैसा पीला-भूरा पाउडर",
+          "simpleWhy": "हवा और कोहरे के साथ आने वाली फफूँद से गेहूँ के पत्तों पर पीला रतुआ लगता है।",
+          "organicRemedies": [
+            "सुरक्षित गंधक (सल्फ़र २ ग्राम प्रति लीटर पानी) शाम को छिड़कें।",
+            "जैविक ताँबे का हल्का छिड़काव करें।"
+          ],
+          "preventiveActions": [
+            "१. पीला पाउडर दिखते ही पास की क्यारियों की रोज़ जाँच करें।",
+            "२. ज़रूरत से ज़्यादा सिंचाई न करें।",
+            "३. वैज्ञानिक की सलाह आने तक सुरक्षित जैविक घोल का छिड़काव करें।"
+          ],
+          "quarantineNote": "चेतावनी: हवा से तेज़ी से फैलता है — कृषि वैज्ञानिक को सूचना भेजी गई है।"
+        },
+        "mr": {
+          "cropName": "गहू",
+          "diseaseName": "गव्हावरील तांबेरा रोग",
+          "shortNote": "पानांवर लोखंडाच्या गंजासारखी नारिंगी पावडर",
+          "simpleWhy": "थंड हवा आणि धुक्यामुळे गव्हाच्या पानांवर हा तांबेरा पसरतो.",
+          "organicRemedies": [
+            "सुरक्षित गंधक पावडर (२ ग्रॅम प्रति लिटर पाणी) संध्याकाळी फवारा.",
+            "सेंद्रिय तांब्याचे द्रावण वापरा."
+          ],
+          "preventiveActions": [
+            "१. पिवळी पावडर दिसताच शेजारच्या वाफ्यांची तपासणी करा.",
+            "२. जास्त पाणी देणे टाळा.",
+            "३. तज्ज्ञांचा सल्ला येईपर्यंत सुरक्षित सेंद्रिय फवारणी करा."
+          ],
+          "quarantineNote": "सतर्कता: वाऱ्याने लवकर पसरतो — कृषी तज्ज्ञांना कळवले आहे."
+        },
+        "te": {
+          "cropName": "గోధుమ",
+          "diseaseName": "గోధుమ తుప్పు తెగులు",
+          "shortNote": "ఆకులపై ఇనుప తుప్పులాంటి నారింజ పొడి",
+          "simpleWhy": "చల్లని గాలి మరియు పొగమంచు వల్ల గోధుమ ఆకులపై ఈ తుప్పు తెగులు వస్తుంది.",
+          "organicRemedies": [
+            "సురక్షిత గంధకం పొడి (లీటర్ నీటికి 2 గ్రా.) సాయంత్రం పిచికారీ చేయండి.",
+            "సేంద్రీయ రాగి ద్రావణం వాడండి."
+          ],
+          "preventiveActions": [
+            "1. పసుపు పొడి కనిపించిన వెంటనే పక్క మడులను పరిశీలించండి.",
+            "2. అదనపు నీరు పెట్టడం తగ్గించండి.",
+            "3. అధికారి సలహా వచ్చేవరకు సురక్షిత సేంద్రీయ మందు చల్లండి."
+          ],
+          "quarantineNote": "హెచ్చరిక: గాలి ద్వారా వేగంగా వ్యాపిస్తుంది — అధికారికి తెలియజేయబడింది."
+        },
+        "ta": {
+          "cropName": "கோதுமை",
+          "diseaseName": "கோதுமை துரு நோய்",
+          "shortNote": "இலைகளில் இரும்புத் துரு போன்ற ஆரஞ்சுப் பொடி",
+          "simpleWhy": "குளிர்காற்றும் பனியும் சேரும்போது கோதுமையில் இந்தத் துரு நோய் வருகிறது.",
+          "organicRemedies": [
+            "பாதுகாப்பான கந்தகத் தூள் (லிட்டருக்கு 2 கிராம்) மாலையில் தெளிக்கவும்.",
+            "இயற்கைச் செம்புக் கரைசல் பயன்படுத்தவும்."
+          ],
+          "preventiveActions": [
+            "1. ஆரஞ்சுப் பொடி தெரிந்தவுடன் பக்கத்துப் பயிர்களைச் சோதிக்கவும்.",
+            "2. அதிகம் தண்ணீர் பாய்ச்சுவதைத் தவிர்க்கவும்.",
+            "3. அதிகாரி பதில் வரும் வரை பாதுகாப்பான இயற்கை மருந்து தெளிக்கவும்."
+          ],
+          "quarantineNote": "எச்சரிக்கை: காற்றில் வேகமாகப் பரவும் — வேளாண் அதிகாரிக்குத் தகவல் அனுப்பப்பட்டது."
+        },
+        "en": {
+          "cropName": "Wheat",
+          "diseaseName": "Wheat Rust",
+          "shortNote": "Orange-brown dusty spots like iron rust on leaves",
+          "simpleWhy": "Cool morning fog carries rust spores across wheat fields.",
+          "organicRemedies": [
+            "Spray safe wettable sulfur (2g per litre of water) in the afternoon.",
+            "Use a light natural copper spray on early patches."
+          ],
+          "preventiveActions": [
+            "1. Check nearby wheat rows daily as soon as orange dust appears.",
+            "2. Avoid over-watering during foggy days.",
+            "3. Wait for the KVK officer dose confirmation before strong sprays."
+          ],
+          "quarantineNote": "Spread Alert: Wind-borne spores — escalated to KVK Officer Desk."
+        }
+      }
+    },
+    {
+      "id": "aphid_infestation",
+      "cropKey": "leaf",
+      "symptomCategory": "insects",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Imidacloprid 17.8% SL",
+        "Dimethoate 30% EC"
+      ],
+      "defaultAffectedBox": {
+        "x": 34,
+        "y": 28,
+        "w": 42,
+        "h": 44
+      },
+      "localized": {
+        "bn": {
+          "cropName": "ফসলের পাতা",
+          "diseaseName": "জাব পোকা ও সাদা মাছির আক্রমণ",
+          "shortNote": "পাতার নিচে ছোট সবুজ বা সাদা পোকা জমে আছে",
+          "simpleWhy": "নরম কচি পাতার রস খেয়ে এই ছোট পোকাগুলো দ্রুত বংশ বাড়ায়।",
+          "organicRemedies": [
+            "নিম তেল (৩ মি.লি. প্রতি লিটার জলে) ও সামান্য সাবান জল মিশিয়ে পাতার নিচে স্প্রে করুন।",
+            "জোরে পরিষ্কার জলের ঝাপটা দিয়ে পোকা ধুয়ে দিন।"
+          ],
+          "preventiveActions": [
+            "১. ভোরবেলা বা বিকেলে পাতার নিচের দিকে ভালো করে নিম তেল স্প্রে করুন।",
+            "২. ক্ষেতে হলুদ আঠালো ফাঁদ লাগান।",
+            "৩. ক্ষেতের আগাছা পরিষ্কার রাখুন যাতে পোকা লুকোতে না পারে।"
+          ],
+          "quarantineNote": ""
+        },
+        "hi": {
+          "cropName": "फ़सल का पत्ता",
+          "diseaseName": "माहू (चेपा) और सफ़ेद कीड़ों का हमला",
+          "shortNote": "पत्तों के नीचे छोटे हरे या सफ़ेद कीड़े चिपके हैं",
+          "simpleWhy": "मुलायम पत्तों का रस चूसकर ये छोटे कीड़े बहुत जल्दी बढ़ जाते हैं।",
+          "organicRemedies": [
+            "नीम तेल (३ मि.ली. प्रति लीटर पानी) पत्तों के नीचे अच्छे से छिड़कें।",
+            "साफ़ पानी की तेज़ धार से पत्तों के कीड़े धो दें।"
+          ],
+          "preventiveActions": [
+            "१. सुबह या शाम को पत्तों के नीचे की तरफ़ नीम तेल छिड़कें।",
+            "२. खेत में पीले चिपचिपे कार्ड लगाएँ।",
+            "३. खेत की मेड़ से घास हटा दें ताकि कीड़े न छिप सकें।"
+          ],
+          "quarantineNote": ""
+        },
+        "mr": {
+          "cropName": "पीक पान",
+          "diseaseName": "मावा आणि पांढऱ्या किडीचा प्रादुर्भाव",
+          "shortNote": "पानांच्या खाली लहान हिरवी किंवा पांढरी कीड",
+          "simpleWhy": "कोवळ्या पानांचा रस शोषून ही कीड लवकर वाढते.",
+          "organicRemedies": [
+            "कडुलिंब तेल (३ मि.ली. प्रति लिटर पाणी) पानांच्या खालून फवारा.",
+            "स्वच्छ पाण्याच्या फवाऱ्याने कीड धुऊन टाका."
+          ],
+          "preventiveActions": [
+            "१. सकाळी किंवा संध्याकाळी पानांच्या खालच्या बाजूला कडुलिंब तेल फवारा.",
+            "२. शेतात पिवळे चिकट सापळे लावा.",
+            "३. शेतातील तण काढून स्वच्छता ठेवा."
+          ],
+          "quarantineNote": ""
+        },
+        "te": {
+          "cropName": "ఆకు పంట",
+          "diseaseName": "పేనుబంక మరియు తెల్ల పురుగుల దాడి",
+          "shortNote": "ఆకుల కింద చిన్న ఆకుపచ్చ లేదా తెల్ల పురుగులు",
+          "simpleWhy": "లేత ఆకుల రసం పీల్చడం వల్ల ఈ పురుగులు వేగంగా పెరుగుతాయి.",
+          "organicRemedies": [
+            "వేప నూనె (లీటర్ నీటికి 3 మి.లీ.) ఆకుల అడుగున పిచికారీ చేయండి.",
+            "శుభ్రమైన నీటితో ఆకుల కింద కడిగేయండి."
+          ],
+          "preventiveActions": [
+            "1. ఉదయం లేదా సాయంత్రం ఆకుల కింది భాగంలో వేప నూనె చల్లండి.",
+            "2. పొలంలో పసుపు జిగురు అట్టలు కట్టండి.",
+            "3. పొలంలో కలుపు మొక్కలు లేకుండా శుభ్రం చేయండి."
+          ],
+          "quarantineNote": ""
+        },
+        "ta": {
+          "cropName": "பயிர் இலை",
+          "diseaseName": "அசுவினி மற்றும் வெள்ளைப் பூச்சித் தாக்குதல்",
+          "shortNote": "இலைக்குக் கீழே சிறிய பச்சை அல்லது வெள்ளைப் பூச்சிகள்",
+          "simpleWhy": "மென்மையான இலைகளின் சாற்றை உறிஞ்சி இந்தப் பூச்சிகள் வேகமாகப் பெருகுகின்றன.",
+          "organicRemedies": [
+            "வேப்ப எண்ணெய் (லிட்டருக்கு 3 மி.லி.) இலைக்குக் கீழே தெளிக்கவும்.",
+            "சுத்தமான தண்ணீரைப் பீய்ச்சி இலைக்குக் கீழ் உள்ள பூச்சிகளைக் கழுவவும்."
+          ],
+          "preventiveActions": [
+            "1. காலை அல்லது மாலையில் இலைகளின் அடிப்பகுதியில் வேப்ப எண்ணெய் தெளியுங்கள்.",
+            "2. வயலில் மஞ்சள் ஒட்டும் பொறிகளை வையுங்கள்.",
+            "3. வயலில் களைகளை நீக்கிச் சுத்தமாக வையுங்கள்."
+          ],
+          "quarantineNote": ""
+        },
+        "en": {
+          "cropName": "Crop Leaf",
+          "diseaseName": "Aphid Infestation",
+          "shortNote": "Small green or white sap-sucking insects under leaves",
+          "simpleWhy": "Soft new leaves attract tiny aphids that multiply fast in warm air.",
+          "organicRemedies": [
+            "Spray neem oil (3ml per litre of water) directly under the leaves.",
+            "Wash heavy bug clusters off with a clean water spray."
+          ],
+          "preventiveActions": [
+            "1. Spray neem oil on the underside of leaves early morning or evening.",
+            "2. Hang yellow sticky traps to catch flying bugs.",
+            "3. Remove field weeds where insects hide."
+          ],
+          "quarantineNote": ""
+        }
+      }
+    }
+  ],
+  "voiceOnlyIssues": {
+    "root_rot": {
+      "id": "root_rot",
+      "symptomCategory": "root_rot",
+      "quarantinePestFlag": false,
+      "requiresKvkApproval": true,
+      "restrictedChemicalPesticides": [
+        "Carbendazim 50% WP",
+        "Copper Oxychloride 50% WP (soil drench above limit)"
+      ],
+      "localized": {
+        "bn": {
+          "cropName": "গাছের গোড়া",
+          "diseaseName": "শিকড় পচা সমস্যা",
+          "shortNote": "গোড়ায় জল জমে শিকড় নরম ও কালো হয়ে যাচ্ছে",
+          "simpleWhy": "মাটিতে বেশি জল জমে থাকায় শিকড় বাতাস পাচ্ছে না ও পচে যাচ্ছে।",
+          "preventiveActions": [
+            "১. এখনই জমিতে জল দেওয়া বন্ধ করুন ও নালা কেটে বাড়তি জল বের করে দিন।",
+            "২. মাটি একটু শুকোলে গাছের গোড়ায় ট্রাইকোডার্মা বা জৈব তামার জল দিন।",
+            "৩. পচে যাওয়া মরা গাছ তুলে মাঠের বাইরে ফেলে দিন।"
+          ]
+        },
+        "hi": {
+          "cropName": "पौधे की जड़",
+          "diseaseName": "जड़ सड़न की समस्या",
+          "shortNote": "ज़्यादा पानी से जड़ें काली और नरम पड़ रही हैं",
+          "simpleWhy": "खेत में पानी भरा रहने से जड़ों को हवा नहीं मिलती और वे सड़ने लगती हैं।",
+          "preventiveActions": [
+            "१. अभी सिंचाई तुरंत बंद करें और नाली बनाकर फालतू पानी निकालें।",
+            "२. मिट्टी थोड़ी सूखने पर जड़ के पास ट्राइकोडर्मा या सुरक्षित ताँबे का घोल दें।",
+            "३. पूरी तरह सड़े हुए पौधे उखाड़कर खेत से बाहर हटा दें।"
+          ]
+        },
+        "mr": {
+          "cropName": "झाडाचे मूळ",
+          "diseaseName": "मूळ कुजण्याची समस्या",
+          "shortNote": "जास्त पाण्यामुळे मुळे काळी आणि मऊ पडत आहेत",
+          "simpleWhy": "जमिनीत पाणी साचल्याने मुळांना हवा मिळत नाही आणि ती कुजतात.",
+          "preventiveActions": [
+            "१. तात्काळ पाणी देणे बंद करा आणि चर काढून साचलेले पाणी बाहेर काढा.",
+            "२. जमीन थोडी कोरडी झाल्यावर मुळांजवळ ट्रायकोडर्मा किंवा सेंद्रिय तांबे द्या.",
+            "३. पूर्ण कुजलेली झाडे उपटून शेताबाहेर टाका."
+          ]
+        },
+        "te": {
+          "cropName": "మొక్క వేరు",
+          "diseaseName": "వేరు కుళ్ళు సమస్య",
+          "shortNote": "నీరు నిలవడం వల్ల వేర్లు నల్లగా మెత్తబడుతున్నాయి",
+          "simpleWhy": "నేలలో నీరు ఎక్కువగా నిలిచిపోతే వేర్లకు గాలి ఆడక కుళ్ళిపోతాయి.",
+          "preventiveActions": [
+            "1. వెంటనే నీరు పెట్టడం ఆపి, కాలువ తీసి అదనపు నీరు బయటకు పంపండి.",
+            "2. నేల కొంచెం ఆరాక మొదళ్ళ వద్ద ట్రైకోడెర్మా లేదా సేంద్రీయ రాగి ద్రావణం పోయండి.",
+            "3. పూర్తిగా కుళ్ళిన మొక్కలను తీసి పొలం బయట పడేయండి."
+          ]
+        },
+        "ta": {
+          "cropName": "செடியின் வேர்",
+          "diseaseName": "வேர் அழுகல் பிரச்சனை",
+          "shortNote": "தண்ணீர் தேங்குவதால் வேர்கள் கருகி மென்மையாகின்றன",
+          "simpleWhy": "மண்ணில் அதிக நீர் தேங்கினால் வேர்களுக்குக் காற்று கிடைக்காமல் அழுகிவிடும்.",
+          "preventiveActions": [
+            "1. உடனே நீர் பாய்ச்சுவதை நிறுத்தி, வாய்க்கால் வெட்டி அதிக நீரை வெளியேற்றுங்கள்.",
+            "2. மண் சற்றுக் காய்ந்ததும் வேர் அருகே டிரைக்கோடெர்மா அல்லது இயற்கைச் செம்பு ஊற்றுங்கள்.",
+            "3. முற்றிலும் அழுகிய செடிகளைப் பிடுங்கி வெளியே போடுங்கள்."
+          ]
+        },
+        "en": {
+          "cropName": "Plant Roots",
+          "diseaseName": "Root Rot",
+          "shortNote": "Roots turning soft and dark from standing water",
+          "simpleWhy": "Waterlogged soil blocks air from reaching roots, causing them to rot.",
+          "preventiveActions": [
+            "1. Stop watering right away and dig a channel to drain standing water.",
+            "2. Once soil dries slightly, pour Trichoderma or safe natural copper near roots.",
+            "3. Pull out completely rotted plants so fungus does not spread."
+          ]
+        }
+      }
+    }
+  }
+}

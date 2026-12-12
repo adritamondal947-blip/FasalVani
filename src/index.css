@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fv-bg: #FAF8F4;
+    --fv-forest: #124E28;
+    --fv-amber: #E67E22;
+    --fv-border: #D5E0D7;
+    --fv-ink: #172E23;
+    --fv-muted: #4D6256;
+  }
+
+  body {
+    background-color: #FAF8F4;
+    color: #172E23;
+    font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  button,
+  [role="button"],
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* Honor reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
