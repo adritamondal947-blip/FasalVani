@@ -37,46 +37,47 @@ export async function compressCropImage(file) {
     });
 }
 
-// 2. Analyze ANY crop part (fruit, leaf, vegetable, stem) via Gemini Vision
+// 2. Analyze ANY crop part (fruit, vegetable, leaf, stem) via Gemini Vision
 export async function analyzeCropPhoto(file, language = "bn", selectedCropHint = "Auto") {
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-    if (!apiKey) {
-        throw new Error("Missing VITE_GEMINI_API_KEY in .env file.");
-    }
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing VITE_GEMINI_API_KEY in .env file.");
+  }
 
-    const { base64Data, mimeType, previewUrl } = await compressCropImage(file);
+  const { base64Data, mimeType, previewUrl } = await compressCropImage(file);
 
-    const langMap = {
-        bn: "Simple everyday Bengali (বাংলা) that a rural farmer can easily understand",
-        hi: "Simple everyday Hindi (हिन्दी) that a rural farmer can easily understand",
-        mr: "Simple everyday Marathi (मराठी)",
-        te: "Simple everyday Telugu (తెలుగు)",
-        ta: "Simple everyday Tamil (தமிழ்)",
-        en: "Simple everyday English"
-    };
+  const langRules = {
+    bn: "Write crop_name, disease_name, simple_explanation, action_steps, and voice_summary strictly in simple everyday Bengali script (বাংলা) — NEVER leave disease_name or crop_name in English only.",
+    hi: "Write crop_name, disease_name, simple_explanation, action_steps, and voice_summary strictly in simple everyday Hindi script (हिन्दी) — NEVER leave disease_name or crop_name in English only.",
+    mr: "Write all text fields strictly in simple Marathi script (मराठी).",
+    te: "Write all text fields strictly in simple Telugu script (తెలుగు).",
+    ta: "Write all text fields strictly in simple Tamil script (தமிழ்).",
+    en: "Write all text fields in simple everyday English."
+  };
 
-    const targetLanguage = langMap[language] || langMap.en;
+  const targetRule = langRules[language] || langRules.en;
 
-    const prompt = `
-You are an expert Indian agricultural scientist (KVK officer).
-Inspect this image carefully. The image may show a LEAF, FRUIT (like a tomato, brinjal, chili), VEGETABLE (like onion, potato), STEM, or ROOT.
+  const prompt = `
+You are an Indian KVK agricultural officer helping a farmer.
+Inspect this image carefully. It may be a VEGETABLE (tomato, potato, onion, brinjal, chili), FRUIT, LEAF, STEM, or ROOT.
 User crop hint: ${selectedCropHint}.
 
-Rules:
-1. Do NOT reject fruits, red tomatoes, onions, or stems just because they are not green leaves.
-2. Only set "is_valid_crop": false if the image is completely unrelated to plants/agriculture (e.g., a selfie, blank wall, car, or pitch black).
-3. Identify the exact crop species first, then identify any visible disease, pest damage, or nutrient deficiency valid for THAT crop.
-4. Write "diagnosis_title", "simple_explanation", and "action_steps" in ${targetLanguage}. Keep sentences short (8-12 words) and free of complex jargon.
+Strict Rules:
+1. ${targetRule}
+2. For example, if the language is Bengali and the disease is Rice Blast, write "crop_name": "ধান" and "disease_name": "ধানের ব্লাস্ট রোগ". If Tomato Fruit Borer, write "crop_name": "টমেটো" and "disease_name": "ফল ছিদ্রকারী পোকা".
+3. Do NOT reject vegetables or fruits just because they are not leaves.
+4. "voice_summary" must be 2 to 3 warm, clear sentences in the target language telling the farmer what crop and problem was found and the immediate first step to take.
 
-Return ONLY valid JSON with this exact structure:
+Return ONLY valid JSON:
 {
   "is_valid_crop": true,
-  "crop_name": "Tomato",
-  "plant_part": "fruit",
-  "disease_name": "Tomato Fruit Borer / Blossom End Rot",
-  "confidence": 88,
+  "crop_name": "Localized crop name",
+  "plant_part": "vegetable | fruit | leaf | stem",
+  "disease_name": "Localized disease or pest name",
+  "confidence": 89,
   "requires_kvk_approval": false,
-  "simple_explanation": "Short friendly explanation in target language...",
+  "voice_summary": "Spoken readout in target language...",
+  "simple_explanation": "Simple explanation in target language...",
   "action_steps": [
     "Step 1 in target language",
     "Step 2 in target language",
@@ -85,39 +86,39 @@ Return ONLY valid JSON with this exact structure:
 }
 `;
 
-    const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-        {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                contents: [
-                    {
-                        parts: [
-                            { text: prompt },
-                            { inline_data: { mime_type: mimeType, data: base64Data } }
-                        ]
-                    }
-                ],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    temperature: 0.2
-                }
-            })
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: mimeType, data: base64Data } }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          temperature: 0.2
         }
-    );
-
-    if (!response.ok) {
-        const errText = await response.text();
-        throw new Error(`Gemini API Error (${response.status}): ${errText}`);
+      })
     }
+  );
 
-    const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-        throw new Error("Empty response from AI vision model.");
-    }
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Vision API Error (${response.status}): ${errText}`);
+  }
 
-    const parsed = JSON.parse(rawText);
-    return { ...parsed, previewUrl };
+  const data = await response.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawText) {
+    throw new Error("Empty response from AI vision model.");
+  }
+
+  const parsed = JSON.parse(rawText);
+  return { ...parsed, previewUrl };
 }

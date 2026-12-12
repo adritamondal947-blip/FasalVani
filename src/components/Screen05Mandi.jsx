@@ -1,44 +1,148 @@
 import React, { useState, useEffect } from 'react';
 import { ASSETS } from '../assetsMap';
-import { formatCurrency } from '../translations';
+import { formatCurrency, localizeDigits } from '../translations';
+import { fetchDynamicMandiPrices } from '../services/mandiService';
 import { calculateMandiArbitrage } from '../utils/mandiIntelligence';
 import SyncAudioBox from './SyncAudioBox';
 
 const CROP_KEYS = ['potato', 'rice', 'wheat', 'tomato'];
 
-export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiContextChange }) {
-  const [crop, setCrop] = useState('potato');
+export default function Screen05Mandi({
+  lang,
+  t,
+  onSpeak,
+  isSpeakingId,
+  onMandiContextChange,
+  activeDiagnosis = null,
+  userCoords = null,
+}) {
+  const diagnosedCropName = activeDiagnosis?.crop_name?.trim() || '';
+  const [selectedCrop, setSelectedCrop] = useState(
+    diagnosedCropName ? 'diagnosed' : 'potato'
+  );
   const [qty, setQty] = useState(20);
-  const [vehicleType, setVehicleType] = useState('tractor'); // 'tractor' | 'tempo'
+  const [gpsCoords, setGpsCoords] = useState(() => ({
+    latitude: userCoords?.latitude ?? 22.615,
+    longitude: userCoords?.longitude ?? 88.335,
+  }));
+  const [dynamicResult, setDynamicResult] = useState(null);
+  const [loadingPrices, setLoadingPrices] = useState(false);
   const [activeCardAudioId, setActiveCardAudioId] = useState(null);
 
-  const { commodity, perKmRate, bestMandi, extraProfitOverLocal, orderedMandis } =
-    calculateMandiArbitrage({
-      cropKey: crop,
-      quintals: qty,
-      vehicleType,
-    });
+  // Auto-select newly diagnosed crop whenever the farmer scans a new crop
+  useEffect(() => {
+    if (diagnosedCropName) {
+      setSelectedCrop('diagnosed');
+    }
+  }, [diagnosedCropName]);
 
-  const bestMandiInfo = t.s5Mandis[bestMandi.key];
+  // Keep GPS synced with App coords or live browser geolocation
+  useEffect(() => {
+    if (userCoords?.latitude && userCoords?.longitude) {
+      setGpsCoords({
+        latitude: userCoords.latitude,
+        longitude: userCoords.longitude,
+      });
+      return;
+    }
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setGpsCoords({
+            latitude: pos.coords.latitude,
+            longitude: pos.coords.longitude,
+          });
+        },
+        () => {}
+      );
+    }
+  }, [userCoords?.latitude, userCoords?.longitude]);
+
+  const effectiveCropQuery =
+    selectedCrop === 'diagnosed' && diagnosedCropName
+      ? diagnosedCropName
+      : selectedCrop.charAt(0).toUpperCase() + selectedCrop.slice(1);
+
+  const effectiveCropDisplay =
+    selectedCrop === 'diagnosed' && diagnosedCropName
+      ? diagnosedCropName
+      : t.s5Crops[selectedCrop] || t.s5Crops.potato;
+
+  // Fetch dynamic regional mandi prices, distances, transport & 3-day forecast
+  useEffect(() => {
+    let active = true;
+    setLoadingPrices(true);
+
+    fetchDynamicMandiPrices({
+      cropName: effectiveCropQuery,
+      quintals: qty,
+      lat: gpsCoords.latitude,
+      lng: gpsCoords.longitude,
+      language: lang,
+    })
+      .then((res) => {
+        if (!active) return;
+        setDynamicResult(res);
+      })
+      .catch(() => {
+        if (!active) return;
+        setDynamicResult(null);
+      })
+      .finally(() => {
+        if (active) setLoadingPrices(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [effectiveCropQuery, qty, gpsCoords.latitude, gpsCoords.longitude, lang]);
+
+  // Build offline fallback dataset if both live APIs & local cache are unavailable
+  const fallbackKey = CROP_KEYS.includes(selectedCrop) ? selectedCrop : 'potato';
+  const offlineFallback = calculateMandiArbitrage({
+    cropKey: fallbackKey,
+    quintals: qty,
+    vehicleType: 'tempo',
+  });
+
+  const orderedMandis = dynamicResult?.mandis?.length
+    ? dynamicResult.mandis
+    : offlineFallback.orderedMandis.map((m, idx) => ({
+        mandiName: t.s5Mandis[m.key].name,
+        distanceKm: m.distanceKm,
+        pricePerQuintal: m.modalPrice,
+        transportCost: m.transportCost,
+        netProfit: m.netProfit,
+        isBest: idx === 0,
+        extraProfit: idx === 0 ? offlineFallback.extraProfitOverLocal : 0,
+        source: t.s5AgmarknetNote,
+      }));
+
+  const bestMandi = orderedMandis.find((m) => m.isBest) || orderedMandis[0];
+  const trendText = dynamicResult?.adviceText
+    ? `${t.s5ForecastLabel(dynamicResult.trendPercent || '+4%')} ${dynamicResult.adviceText}`
+    : offlineFallback.commodity.trendAction === 'sell_now'
+      ? t.s5TrendSellNow(offlineFallback.commodity.trend3DayPct)
+      : t.s5TrendWait(offlineFallback.commodity.trend3DayPct);
 
   useEffect(() => {
-    onMandiContextChange?.({
-      crop: t.s5Crops[crop],
-      bestMandi: bestMandiInfo.name,
-      netProfit: bestMandi.netProfit,
-    });
-  }, [bestMandi.netProfit, bestMandiInfo.name, crop, onMandiContextChange, t.s5Crops]);
-  const trendText =
-    commodity.trendAction === 'sell_now'
-      ? t.s5TrendSellNow(commodity.trend3DayPct)
-      : t.s5TrendWait(commodity.trend3DayPct);
+    if (bestMandi) {
+      onMandiContextChange?.({
+        crop: effectiveCropDisplay,
+        bestMandi: bestMandi.mandiName,
+        netProfit: bestMandi.netProfit,
+      });
+    }
+  }, [bestMandi?.mandiName, bestMandi?.netProfit, effectiveCropDisplay, onMandiContextChange]);
 
   const handleListenBestProfit = () => {
+    if (!bestMandi) return;
     setActiveCardAudioId(null);
+    const distDisplay = `${localizeDigits(bestMandi.distanceKm, lang)} ${t.s5PerKmUnit}`;
     const speech = [
-      `${t.s5BestProfitRibbon}: ${bestMandiInfo.name} (${bestMandiInfo.dist}).`,
+      `${t.s5BestProfitRibbon}: ${bestMandi.mandiName} (${distDisplay}).`,
       `${t.s5NetProfitPrefix} ${formatCurrency(bestMandi.netProfit, lang)}.`,
-      extraProfitOverLocal > 0 ? t.s5ExtraProfit(extraProfitOverLocal) : '',
+      bestMandi.extraProfit > 0 ? t.s5ExtraProfit(bestMandi.extraProfit) : '',
       trendText,
     ]
       .filter(Boolean)
@@ -53,7 +157,7 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <div className="inline-flex items-center gap-2 bg-[#E8F5E9] text-[#124E28] font-bold text-[12px] px-3 py-1 rounded-full self-start mb-1">
-              <span>{t.s5AgmarknetNote}</span>
+              <span>{bestMandi?.source || t.s5AgmarknetNote}</span>
             </div>
             <h1 className="font-bold text-[#124E28] text-[28px] sm:text-[36px] leading-tight">
               {t.s5Title}
@@ -62,24 +166,38 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
           </div>
           <img
             src={ASSETS.mandiPotatoes}
-            alt={t.s5Crops[crop]}
+            alt={effectiveCropDisplay}
             className="w-full md:w-[344px] h-[74px] rounded-[14px] object-cover shrink-0"
           />
         </div>
 
-        {/* Commodity Selector + Quantity Stepper + Vehicle Rate + 3-Day Trend */}
+        {/* Commodity Selector + Quantity Stepper + 3-Day Trend + Listen to Profit */}
         <section className="bg-white border border-[#D5E0D7] rounded-[20px] p-4 sm:p-5 flex flex-col gap-4">
-          {/* Row 1: 4 Agmarknet Crops + Tractor/Tempo Toggle */}
+          {/* Row 1: Scanned Crop Pill (if any) + Commodity Chips */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold text-[#4D6256] text-[14px] mr-1">{t.s5CropLabel}</span>
+              {diagnosedCropName && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCrop('diagnosed')}
+                  className={`min-h-[56px] px-4 rounded-full font-bold text-[15px] transition cursor-pointer flex items-center gap-1.5 ${
+                    selectedCrop === 'diagnosed'
+                      ? 'bg-[#E67E22] text-[#241608] ring-2 ring-[#FFF4DB]'
+                      : 'bg-[#FFF8E7] border border-[#E67E22] text-[#573B11] hover:bg-[#ffe7b3]'
+                  }`}
+                >
+                  <span>{diagnosedCropName}</span>
+                  <span className="text-[11px] opacity-85">({t.s5ScannedCropTag})</span>
+                </button>
+              )}
               {CROP_KEYS.map((key) => {
-                const active = crop === key;
+                const active = selectedCrop === key;
                 return (
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setCrop(key)}
+                    onClick={() => setSelectedCrop(key)}
                     className={`min-h-[56px] px-4 rounded-full font-bold text-[15px] transition cursor-pointer ${
                       active
                         ? 'bg-[#124E28] text-white'
@@ -92,26 +210,11 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
               })}
             </div>
 
-            <div className="flex items-center gap-2">
-              {['tractor', 'tempo'].map((v) => {
-                const active = vehicleType === v;
-                const label = v === 'tractor' ? t.s5VehicleTractor : t.s5VehicleTempo;
-                return (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setVehicleType(v)}
-                    className={`min-h-[56px] px-4 rounded-full font-bold text-[14px] transition cursor-pointer ${
-                      active
-                        ? 'bg-[#E67E22] text-[#241608]'
-                        : 'bg-[#F8FBF7] border border-[#D5E0D7] text-[#124E28] hover:bg-[#E8F5E9]'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+            {loadingPrices && (
+              <span className="text-[13px] font-bold text-[#E67E22] animate-pulse">
+                {t.s5LoadingPrices}
+              </span>
+            )}
           </div>
 
           {/* Row 2: Quantity Stepper + 3-Day Trend + Listen to Highest Profit */}
@@ -140,7 +243,7 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
               </button>
             </div>
 
-            <div className="bg-[#E8F5E9] rounded-[36px] px-4 py-3 flex items-center gap-3 flex-1 min-w-[260px] max-w-[410px]">
+            <div className="bg-[#E8F5E9] rounded-[36px] px-4 py-3 flex items-center gap-3 flex-1 min-w-[260px] max-w-[440px]">
               <img src={ASSETS.trendGreen} alt="" className="w-[23px] h-[23px] shrink-0" />
               <p className="font-bold text-[#124E28] text-[14px] sm:text-[15px] leading-snug">
                 {trendText}
@@ -162,16 +265,17 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
           </div>
         </section>
 
-        {/* Three Mandi Arbitrage Comparison Cards */}
+        {/* Three Nearest Regional Mandi Arbitrage Cards */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-          {orderedMandis.map((m) => {
-            const isBest = m.key === bestMandi.key;
-            const extra = isBest ? extraProfitOverLocal : 0;
-            const mandiInfo = t.s5Mandis[m.key];
+          {orderedMandis.map((m, idx) => {
+            const isBest = Boolean(m.isBest);
+            const extra = m.extraProfit || 0;
+            const distLabel = `${localizeDigits(m.distanceKm, lang)} ${t.s5PerKmUnit}`;
+            const ratePerKm = Math.max(45, Math.round(m.transportCost / Math.max(1, m.distanceKm)));
 
             const readAloudText = [
-              `${mandiInfo.name} (${mandiInfo.dist}).`,
-              `${t.s5SellPriceLabel}: ${formatCurrency(m.modalPrice, lang)} / ${t.s5PerQuintal}.`,
+              `${m.mandiName} (${distLabel}).`,
+              `${t.s5SellPriceLabel}: ${formatCurrency(m.pricePerQuintal, lang)} / ${t.s5PerQuintal}.`,
               `${t.s5TransportLabel}: ${formatCurrency(-m.transportCost, lang)}.`,
               `${t.s5NetProfitPrefix} ${formatCurrency(m.netProfit, lang)}.`,
               extra > 0 ? t.s5ExtraProfit(extra) : '',
@@ -181,7 +285,7 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
 
             return (
               <article
-                key={m.key}
+                key={`${m.mandiName}-${idx}`}
                 className={`bg-white rounded-[22px] overflow-hidden flex flex-col ${
                   isBest
                     ? 'border-[3px] border-[#124E28] shadow-sm'
@@ -200,13 +304,13 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
 
                 <div className="p-6 flex flex-col gap-3.5 flex-1">
                   <h2 className="font-bold text-[#124E28] text-[22px] leading-snug">
-                    {mandiInfo.name} ({mandiInfo.dist})
+                    {m.mandiName} ({distLabel})
                   </h2>
 
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#52665A] text-[16px]">{t.s5SellPriceLabel}</span>
                     <span className="font-bold text-[#172E23] text-[18px]">
-                      {formatCurrency(m.modalPrice, lang)} / {t.s5PerQuintal}
+                      {formatCurrency(m.pricePerQuintal, lang)} / {t.s5PerQuintal}
                     </span>
                   </div>
 
@@ -214,7 +318,7 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
                     <div className="flex flex-col">
                       <span className="text-[#52665A] text-[16px]">{t.s5TransportLabel}</span>
                       <span className="text-[#4D6256] text-[12px]">
-                        {t.s5DistanceFormula(m.distanceKm, perKmRate)}
+                        {t.s5DistanceFormula(m.distanceKm, ratePerKm)}
                       </span>
                     </div>
                     <span className="font-bold text-[#172E23] text-[18px]">
@@ -238,18 +342,18 @@ export default function Screen05Mandi({ lang, t, onSpeak, isSpeakingId, onMandiC
                   {/* Two Audio Modes: Read Aloud + Explain Simply */}
                   <div className="pt-1 mt-auto">
                     <SyncAudioBox
-                      cardId={`s5-mandi-${m.key}`}
+                      cardId={`s5-mandi-${idx}`}
                       lang={lang}
                       t={t}
                       readAloudText={readAloudText}
-                      explainQuery={`${mandiInfo.name} (${t.s5Crops[crop]}, ${qty})`}
+                      explainQuery={`${m.mandiName} (${effectiveCropDisplay}, ${qty})`}
                       aiContext={{
                         type: 'mandi',
-                        name: mandiInfo.name,
-                        dist: mandiInfo.dist,
-                        crop: t.s5Crops[crop],
+                        name: m.mandiName,
+                        dist: distLabel,
+                        crop: effectiveCropDisplay,
                         quantity: qty,
-                        rate: m.modalPrice,
+                        rate: m.pricePerQuintal,
                         freight: m.transportCost,
                         net: m.netProfit,
                         extra,

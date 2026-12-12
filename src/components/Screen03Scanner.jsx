@@ -33,6 +33,7 @@ export default function Screen03Scanner({
   consentGranted = true,
   onNavigate,
   onSpeak,
+  onStopSpeak,
   isSpeakingId,
   spokenSymptomText = null,
   onChangeSpokenSymptom,
@@ -107,14 +108,20 @@ export default function Screen03Scanner({
         const normalizedConfidence = Math.round(Number(res.confidence) || 85);
         const needsKvk = Boolean(res.requires_kvk_approval || kbMatch?.quarantinePestFlag);
         const steps = Array.isArray(res.action_steps) ? res.action_steps : [];
+        const voiceSummary =
+          res.voice_summary?.trim() ||
+          `${res.crop_name} — ${res.disease_name}. ${res.simple_explanation || ''}`.trim();
+        const voiceId = `s3-voice-${startedAt}`;
 
-        setScanResult({
+        const readyPayload = {
           status: 'ready',
           cropName: res.crop_name,
           plantPart: res.plant_part,
           diseaseName: res.disease_name,
           confidence: normalizedConfidence,
           requiresKvkApproval: Boolean(res.requires_kvk_approval),
+          voiceSummary,
+          voiceId,
           simpleExplanation: res.simple_explanation,
           actionSteps: steps,
           previewUrl: res.previewUrl,
@@ -123,7 +130,14 @@ export default function Screen03Scanner({
           symptomCategory,
           quarantineFlag: needsKvk,
           kbMatch,
-        });
+        };
+
+        setScanResult(readyPayload);
+
+        // Automatically speak localized voice_summary right after picture inspection finishes
+        if (voiceSummary) {
+          onSpeak(voiceId, voiceSummary);
+        }
 
         onScanRecorded?.({
           crop_name: res.crop_name,
@@ -326,7 +340,7 @@ export default function Screen03Scanner({
 
             {scanResult?.status === 'ready' && (
               <span className="text-[13px] font-bold px-3 py-1.5 rounded-full bg-[#F1F8F3] text-[#124E28]">
-                {visualReady.plantPart ? `${visualReady.cropName} (${visualReady.plantPart})` : visualReady.cropName}
+                {visualReady.cropName}
               </span>
             )}
           </div>
@@ -536,29 +550,69 @@ export default function Screen03Scanner({
             ))}
           </div>
 
-          {/* Plant-First Diagnosis Result + Proceed Button */}
+          {/* Plant-First Localized Diagnosis Result + Auto-Voice Controls + Proceed Button */}
           {visualReady && (
-            <div className="bg-[#F8FBF7] border border-[#D5E0D7] rounded-[16px] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div>
-                <p className="font-bold text-[#124E28] text-[18px]">
-                  {visualReady.cropName} — {visualReady.diseaseName}
-                </p>
-                <p className="text-[#4D6256] text-[14px]">
-                  {t.s4MatchLabel(visualReady.confidence)}
-                </p>
+            <div className="bg-[#F8FBF7] border-2 border-[#124E28]/30 rounded-[18px] p-4 flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <p className="font-bold text-[#124E28] text-[19px] sm:text-[21px] leading-snug">
+                    {visualReady.cropName} — {visualReady.diseaseName}
+                  </p>
+                  <p className="text-[#4D6256] text-[14px] font-bold mt-0.5">
+                    {t.s4MatchLabel(visualReady.confidence)}
+                  </p>
+                </div>
               </div>
-              <button
-                type="button"
-                disabled={conflictPaused || analyzing}
-                onClick={() => proceedToDiagnosis(conflictResolution || 'photo')}
-                className={`min-h-[56px] px-6 rounded-full font-bold text-[16px] transition shrink-0 w-full sm:w-auto ${
-                  conflictPaused
-                    ? 'bg-[#D5E0D7] text-[#4D6256] cursor-not-allowed'
-                    : 'bg-[#E67E22] hover:bg-[#cf6e19] text-[#241608] cursor-pointer'
-                }`}
-              >
-                {t.s3ProceedDiagnosisBtn}
-              </button>
+
+              {(visualReady.voiceSummary || visualReady.simpleExplanation) && (
+                <p className="text-[#172E23] text-[15px] leading-relaxed bg-white border border-[#D5E0D7] rounded-[12px] p-3">
+                  {visualReady.voiceSummary || visualReady.simpleExplanation}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onSpeak(visualReady.voiceId, visualReady.voiceSummary)}
+                  className={`min-h-[56px] px-4 rounded-full font-bold text-[14px] flex items-center gap-2 transition cursor-pointer ${
+                    isSpeakingId === visualReady.voiceId
+                      ? 'bg-[#124E28] text-white ring-2 ring-[#CDEBD5]'
+                      : 'bg-[#E8F5E9] hover:bg-[#d5ebd8] text-[#124E28]'
+                  }`}
+                >
+                  <img
+                    src={ASSETS.speakerGreen22}
+                    alt=""
+                    className={`w-5 h-5 ${isSpeakingId === visualReady.voiceId ? 'brightness-0 invert' : ''}`}
+                  />
+                  <span>{t.replayAudioBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onStopSpeak?.()}
+                  className={`min-h-[56px] px-4 rounded-full font-bold text-[14px] flex items-center gap-1.5 transition cursor-pointer ${
+                    isSpeakingId === visualReady.voiceId
+                      ? 'bg-[#FCECE8] border-2 border-[#C7554D] text-[#972D26]'
+                      : 'bg-white border border-[#D5E0D7] text-[#4D6256] hover:bg-[#FCECE8]'
+                  }`}
+                >
+                  <span>{t.stopAudioBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={conflictPaused || analyzing}
+                  onClick={() => proceedToDiagnosis(conflictResolution || 'photo')}
+                  className={`min-h-[56px] px-6 rounded-full font-bold text-[16px] transition shrink-0 ml-auto w-full sm:w-auto ${
+                    conflictPaused
+                      ? 'bg-[#D5E0D7] text-[#4D6256] cursor-not-allowed'
+                      : 'bg-[#E67E22] hover:bg-[#cf6e19] text-[#241608] cursor-pointer'
+                  }`}
+                >
+                  {t.s3ProceedDiagnosisBtn}
+                </button>
+              </div>
             </div>
           )}
         </section>

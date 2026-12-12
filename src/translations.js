@@ -53,7 +53,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '০১ · ভাষা ও অনুমতি',
       home: '০২ · প্রধান পাতা',
-      scanner: '০৩ · পাতা পরীক্ষা',
+      scanner: '০৩ · ফসল / সবজি পরীক্ষা',
       diagnosis: '০৪ · রোগ ও সমাধান',
       mandi: '০৫ · বাজারের লাভ',
       logs: '০৬ · আমার খাতা',
@@ -97,8 +97,8 @@ export const TRANSLATIONS = {
     // Screen 02: Voice-first Home
     s2SpeakTitle: 'সমস্যা বলুন',
     s2SpeakSub: 'আপনার নিজের ভাষায় ফসলের রোগের কথা বলুন',
-    s2ScanTitle: 'পাতার ছবি তুলুন',
-    s2ScanSub: 'আক্রান্ত পাতার পরিষ্কার ছবি দিন',
+    s2ScanTitle: 'ফসল / সবজির ছবি তুলুন',
+    s2ScanSub: 'আক্রান্ত ফসল, সবজি বা পাতার পরিষ্কার ছবি দিন',
     s2RiskTitle: 'আপনার গ্রামে রোগের ঝুঁকি: বেশি',
     s2RiskSub: 'বাতাসে আর্দ্রতা ৮৮% ও গরম ১৯°সে — আলুর ধসা রোগ ছড়াতে পারে',
     s2ListeningBanner: 'মাইক চালু আছে — আপনার গাছের কী সমস্যা হচ্ছে বলুন...',
@@ -356,6 +356,9 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${localizeDigits(distKm, 'bn')} কিমি × ${formatCurrency(ratePerKm, 'bn')}/কিমি`,
     s5AgmarknetNote: 'সরকারি মান্ডি দর তালিকা (অফলাইন সহায়ক)',
+    s5LoadingPrices: 'আশেপাশের মান্ডির আজকের দর আনা হচ্ছে...',
+    s5ForecastLabel: (pct) => `৩ দিনের পূর্বাভাস (${localizeDigits(pct, 'bn')}):`,
+    s5ScannedCropTag: 'পরীক্ষিত ফসল',
     s5TrendWait: (pct) => `আগামী ৩ দিনে দাম +${localizeDigits(pct, 'bn')}% বাড়বে — ২ দিন অপেক্ষা করলে ভালো লাভ`,
     s5TrendSellNow: (pct) => `আগামী ৩ দিনে দাম ${localizeDigits(pct, 'bn')}% কমতে পারে — আজই বিক্রি করলে বেশি লাভ`,
 
@@ -363,7 +366,7 @@ export const TRANSLATIONS = {
     s3UnclearLeafMsg: 'ফসল বা পাতা পরিষ্কার দেখা যাচ্ছে না, আবার ছবি তুলুন',
     s3ApiErrorTitle: 'ছবি পরীক্ষার সেবায় সমস্যা হয়েছে',
     s3ApiRetryMsg: 'এখন ছবি পরীক্ষা করা যাচ্ছে না। দয়া করে ইন্টারনেট দেখে আবার চেষ্টা করুন।',
-    s3AnalyzingLeaf: 'পাতা পরীক্ষা করা হচ্ছে...',
+    s3AnalyzingLeaf: 'ফসল বা সবজি পরীক্ষা করা হচ্ছে...',
     s3CropOverrideLabel: 'ফসল বেছে নিন:',
     s3CropOverrides: {
       auto: 'স্বয়ংক্রিয়',
@@ -407,7 +410,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '०१ · भाषा और अनुमति',
       home: '०२ · मुख्य पन्ना',
-      scanner: '०३ · पत्ती की जाँच',
+      scanner: '०३ · फ़सल / सब्ज़ी की जाँच',
       diagnosis: '०४ · रोग और उपाय',
       mandi: '०५ · मंडी मुनाफ़ा',
       logs: '०६ · मेरी डायरी',
@@ -448,8 +451,8 @@ export const TRANSLATIONS = {
 
     s2SpeakTitle: 'समस्या बोलें',
     s2SpeakSub: 'अपनी भाषा में फ़सल की परेशानी बताएँ',
-    s2ScanTitle: 'पत्ती की फ़ोटो लें',
-    s2ScanSub: 'बीमार पत्ती की साफ़ फ़ोटो खींचें',
+    s2ScanTitle: 'फसल / सब्ज़ी की फ़ोटो लें',
+    s2ScanSub: 'बीमार फ़सल, सब्ज़ी या पत्ते की साफ़ फ़ोटो लें',
     s2RiskTitle: 'आपके गाँव में रोग का ख़तरा: ज़्यादा',
     s2RiskSub: 'हवा में नमी ८८% और ठंडक १९°से — आलू में झुलसा रोग फैल सकता है',
     s2ListeningBanner: 'माइक चालू है — अपनी फ़सल की समस्या बोलें...',
@@ -698,13 +701,16 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${localizeDigits(distKm, 'hi')} किमी × ${formatCurrency(ratePerKm, 'hi')}/किमी`,
     s5AgmarknetNote: 'सरकारी मंडी भाव सूची (ऑफ़लाइन तैयार)',
+    s5LoadingPrices: 'आस-पास की मंडियों के ताज़ा भाव ला रहे हैं...',
+    s5ForecastLabel: (pct) => `३ दिन का अनुमान (${localizeDigits(pct, 'hi')}):`,
+    s5ScannedCropTag: 'जाँची गई फ़सल',
     s5TrendWait: (pct) => `अगले ३ दिनों में भाव +${localizeDigits(pct, 'hi')}% बढ़ेंगे — २ दिन रुकने पर ज़्यादा फ़ायदा`,
     s5TrendSellNow: (pct) => `अगले ३ दिनों में भाव ${localizeDigits(pct, 'hi')}% घट सकते हैं — आज बेचना बेहतर होगा`,
 
     s3UnclearLeafMsg: 'फ़सल या पत्ता साफ़ नहीं दिख रहा, दोबारा फ़ोटो लें',
     s3ApiErrorTitle: 'फ़ोटो जाँच सेवा में त्रुटि आई',
     s3ApiRetryMsg: 'अभी फ़ोटो की जाँच नहीं हो सकी। कृपया इंटरनेट देखकर दोबारा कोशिश करें।',
-    s3AnalyzingLeaf: 'पत्ते की जाँच हो रही है...',
+    s3AnalyzingLeaf: 'फसल या सब्ज़ी की जाँच हो रही है...',
     s3CropOverrideLabel: 'फ़सल चुनें:',
     s3CropOverrides: {
       auto: 'अपने-आप पहचानें',
@@ -748,7 +754,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '०१ · भाषा आणि परवानगी',
       home: '०२ · मुख्य पान',
-      scanner: '०३ · पान तपासणी',
+      scanner: '०३ · पीक / भाजी तपासणी',
       diagnosis: '०४ · रोग आणि उपाय',
       mandi: '०५ · बाजारभाव नफा',
       logs: '०६ · माझी वही',
@@ -789,8 +795,8 @@ export const TRANSLATIONS = {
 
     s2SpeakTitle: 'अडचण बोला',
     s2SpeakSub: 'तुमच्या भाषेत पिकाच्या रोगाबद्दल सांगा',
-    s2ScanTitle: 'पानाचा फोटो काढा',
-    s2ScanSub: 'खराब झालेल्या पानाचा स्वच्छ फोटो काढा',
+    s2ScanTitle: 'पीक / भाजीचा फोटो काढा',
+    s2ScanSub: 'खराब झालेल्या पिकाचा, भाजीचा किंवा पानाचा स्वच्छ फोटो काढा',
     s2RiskTitle: 'तुमच्या गावात रोगाचा धोका: जास्त',
     s2RiskSub: 'हवेत ओलावा ८८% आणि गारवा १९°से — बटाट्यावर करपा रोग वाढू शकतो',
     s2ListeningBanner: 'माइक सुरू आहे — तुमच्या पिकाची समस्या सांगा...',
@@ -1039,13 +1045,16 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${localizeDigits(distKm, 'mr')} किमी × ${formatCurrency(ratePerKm, 'mr')}/किमी`,
     s5AgmarknetNote: 'शासकीय बाजारभाव यादी (ऑफलाइन सज्ज)',
+    s5LoadingPrices: 'जवळच्या बाजार समित्यांचे आजचे भाव आणत आहोत...',
+    s5ForecastLabel: (pct) => `३ दिवसांचा अंदाज (${localizeDigits(pct, 'mr')}):`,
+    s5ScannedCropTag: 'तपासलेले पीक',
     s5TrendWait: (pct) => `पुढील ३ दिवसांत भाव +${localizeDigits(pct, 'mr')}% वाढतील — २ दिवस थांबल्यास चांगला नफा`,
     s5TrendSellNow: (pct) => `पुढील ३ दिवसांत भाव ${localizeDigits(pct, 'mr')}% कमी होऊ शकतात — आज विकणे फायदेशीर`,
 
     s3UnclearLeafMsg: 'पीक किंवा पान स्पष्ट दिसत नाही, पुन्हा फोटो काढा',
     s3ApiErrorTitle: 'फोटो तपासणी सेवेत त्रुटी आली',
     s3ApiRetryMsg: 'सध्या फोटो तपासता येत नाही. कृपया इंटरनेट तपासून पुन्हा प्रयत्न करा.',
-    s3AnalyzingLeaf: 'पानाची तपासणी सुरू आहे...',
+    s3AnalyzingLeaf: 'पीक किंवा भाजी तपासणी सुरू आहे...',
     s3CropOverrideLabel: 'पीक निवडा:',
     s3CropOverrides: {
       auto: 'आपोआप ओळखा',
@@ -1089,7 +1098,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '01 · భాష మరియు అనుమతి',
       home: '02 · ప్రధాన పేజీ',
-      scanner: '03 · ఆకు పరీక్ష',
+      scanner: '03 · పంట / కూరగాయ పరీక్ష',
       diagnosis: '04 · తెగులు మరియు పరిష్కారం',
       mandi: '05 · మార్కెట్ లాభం',
       logs: '06 · నా పుస్తకం',
@@ -1130,8 +1139,8 @@ export const TRANSLATIONS = {
 
     s2SpeakTitle: 'సమస్య చెప్పండి',
     s2SpeakSub: 'మీ సొంత భాషలో పంట సమస్య గురించి మాట్లాడండి',
-    s2ScanTitle: 'ఆకు ఫోటో తీయండి',
-    s2ScanSub: 'పాడైన ఆకు యొక్క స్పష్టమైన ఫోటో తీయండి',
+    s2ScanTitle: 'పంట / కూరగాయ ఫోటో తీయండి',
+    s2ScanSub: 'పాడైన పంట, కూరగాయ లేదా ఆకు యొక్క స్పష్టమైన ఫోటో తీయండి',
     s2RiskTitle: 'మీ ఊరిలో తెగులు ప్రమాదం: ఎక్కువ',
     s2RiskSub: 'గాలిలో తేమ 88% మరియు చలి 19°సె — బంగాళాదుంప ఆకు మచ్చ తెగులు రావచ్చు',
     s2ListeningBanner: 'మైక్ ఆన్ ఉంది — మీ పంటకు ఏమైందో చెప్పండి...',
@@ -1380,13 +1389,16 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${distKm} కి.మీ × ${formatCurrency(ratePerKm, 'te')}/కి.మీ`,
     s5AgmarknetNote: 'ప్రభుత్వ మార్కెట్ ధరల పట్టిక (ఆఫ్‌లైన్ సిద్ధం)',
+    s5LoadingPrices: 'సమీప మార్కెట్ల తాజా ధరలను తెస్తున్నాము...',
+    s5ForecastLabel: (pct) => `3 రోజుల అంచనా (${pct}):`,
+    s5ScannedCropTag: 'పరీక్షించిన పంట',
     s5TrendWait: (pct) => `వచ్చే 3 రోజుల్లో ధర +${pct}% పెరుగుతుంది — 2 రోజులు ఆగితే మంచి లాభం`,
     s5TrendSellNow: (pct) => `వచ్చే 3 రోజుల్లో ధర ${pct}% తగ్గవచ్చు — ఈరోజే అమ్మడం మంచిది`,
 
     s3UnclearLeafMsg: 'పంట లేదా ఆకు స్పష్టంగా కనిపించడం లేదు, మళ్లీ ఫోటో తీయండి',
     s3ApiErrorTitle: 'ఫోటో పరీక్ష సేవలో లోపం జరిగింది',
     s3ApiRetryMsg: 'ఇప్పుడు ఫోటో పరీక్షించలేకపోయాము. దయచేసి ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.',
-    s3AnalyzingLeaf: 'ఆకును పరీక్షిస్తున్నాము...',
+    s3AnalyzingLeaf: 'పంట లేదా కూరగాయను పరీక్షిస్తున్నాము...',
     s3CropOverrideLabel: 'పంటను ఎంచుకోండి:',
     s3CropOverrides: {
       auto: 'స్వయంచాలకంగా గుర్తించు',
@@ -1430,7 +1442,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '01 · மொழி மற்றும் அனுமதி',
       home: '02 · முகப்பு',
-      scanner: '03 · இலை சோதனை',
+      scanner: '03 · பயிர் / காய்கறி சோதனை',
       diagnosis: '04 · நோய் மற்றும் தீர்வு',
       mandi: '05 · சந்தை லாபம்',
       logs: '06 · என் குறிப்பேடு',
@@ -1471,8 +1483,8 @@ export const TRANSLATIONS = {
 
     s2SpeakTitle: 'பிரச்சனையைச் சொல்லுங்கள்',
     s2SpeakSub: 'உங்கள் சொந்த மொழியில் பயிர் நோயைப் பற்றிப் பேசுங்கள்',
-    s2ScanTitle: 'இலையைப் படம் பிடிக்கவும்',
-    s2ScanSub: 'பாதிக்கப்பட்ட இலையின் தெளிவான படம் எடுக்கவும்',
+    s2ScanTitle: 'பயிர் / காய்கறி படம் எடுக்கவும்',
+    s2ScanSub: 'பாதிக்கப்பட்ட பயிர், காய்கறி அல்லது இலையின் தெளிவான படம் எடுக்கவும்',
     s2RiskTitle: 'உங்கள் ஊரில் நோய் அபாயம்: அதிகம்',
     s2RiskSub: 'காற்றில் ஈரம் 88% மற்றும் குளிர் 19°செ — உருளைக்கிழங்கு கருகல் நோய் பரவலாம்',
     s2ListeningBanner: 'மைக் தயாராக உள்ளது — உங்கள் பயிரின் பிரச்சனையைச் சொல்லுங்கள்...',
@@ -1721,13 +1733,16 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${distKm} கி.மீ × ${formatCurrency(ratePerKm, 'ta')}/கி.மீ`,
     s5AgmarknetNote: 'அரசு சந்தை விலை அட்டவணை (ஆஃப்லைன் தயார்)',
+    s5LoadingPrices: 'அருகிலுள்ள சந்தைகளின் இன்றைய விலைகளைப் பெறுகிறோம்...',
+    s5ForecastLabel: (pct) => `3 நாள் கணிப்பு (${pct}):`,
+    s5ScannedCropTag: 'சோதிக்கப்பட்ட பயிர்',
     s5TrendWait: (pct) => `அடுத்த 3 நாளில் விலை +${pct}% உயரும் — 2 நாள் காத்திருந்தால் நல்ல லாபம்`,
     s5TrendSellNow: (pct) => `அடுத்த 3 நாளில் விலை ${pct}% குறையலாம் — இன்றே விற்பது சிறந்தது`,
 
     s3UnclearLeafMsg: 'பயிர் அல்லது இலை தெளிவாகத் தெரியவில்லை, மீண்டும் படம் எடுக்கவும்',
     s3ApiErrorTitle: 'படம் பரிசோதனை சேவையில் பிழை ஏற்பட்டது',
     s3ApiRetryMsg: 'இப்போது படத்தைச் சோதிக்க முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
-    s3AnalyzingLeaf: 'இலையைப் பரிசோதிக்கிறோம்...',
+    s3AnalyzingLeaf: 'பயிர் அல்லது காய்கறியைப் பரிசோதிக்கிறோம்...',
     s3CropOverrideLabel: 'பயிரைத் தேர்ந்தெடு:',
     s3CropOverrides: {
       auto: 'தானாக அறிக',
@@ -1771,7 +1786,7 @@ export const TRANSLATIONS = {
     screens: {
       consent: '01 · Language & Voice',
       home: '02 · Home',
-      scanner: '03 · Leaf Scanner',
+      scanner: '03 · Scan Crop / Vegetable',
       diagnosis: '04 · Care Steps',
       mandi: '05 · Best Market Price',
       logs: '06 · Saved Logs',
@@ -1812,8 +1827,8 @@ export const TRANSLATIONS = {
 
     s2SpeakTitle: 'Speak Your Problem',
     s2SpeakSub: 'Tell us about your sick crop in your own words',
-    s2ScanTitle: 'Take Leaf Photo',
-    s2ScanSub: 'Take a clear photo of the sick leaf',
+    s2ScanTitle: 'Scan Crop / Vegetable',
+    s2ScanSub: 'Take a clear photo of the sick crop, vegetable, or leaf',
     s2RiskTitle: 'Crop Illness Risk in Your Village: High',
     s2RiskSub: 'Wet air 88% & cool 19°C — potato leaf rot can spread fast',
     s2ListeningBanner: 'Mic is on — tell us what happened to your crop...',
@@ -2061,13 +2076,16 @@ export const TRANSLATIONS = {
     s5DistanceFormula: (distKm, ratePerKm) =>
       `${distKm} km × ${formatCurrency(ratePerKm, 'en')}/km`,
     s5AgmarknetNote: 'Agmarknet Market Rates (Offline Ready)',
+    s5LoadingPrices: 'Fetching live prices from 3 nearest mandis...',
+    s5ForecastLabel: (pct) => `3-Day Forecast (${pct}):`,
+    s5ScannedCropTag: 'Scanned Crop',
     s5TrendWait: (pct) => `Prices may rise +${pct}% in 3 days — waiting 2 days brings more profit`,
     s5TrendSellNow: (pct) => `Prices may drop ${pct}% in 3 days — selling today protects your profit`,
 
     s3UnclearLeafMsg: 'Crop or leaf is not clearly visible, please take the photo again',
     s3ApiErrorTitle: 'Vision Service Error',
     s3ApiRetryMsg: 'Could not check the crop photo right now. Please check your connection and try again.',
-    s3AnalyzingLeaf: 'Checking your leaf photo...',
+    s3AnalyzingLeaf: 'Inspecting crop or vegetable...',
     s3CropOverrideLabel: 'Select Crop:',
     s3CropOverrides: {
       auto: 'Auto-Detect',

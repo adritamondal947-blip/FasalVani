@@ -459,6 +459,10 @@ export default function App() {
           consentGranted={consentGranted}
           onNavigate={handleNavigate}
           onSpeak={handleSpeak}
+          onStopSpeak={() => {
+            stopSpeaking();
+            setIsSpeakingId(null);
+          }}
           isSpeakingId={isSpeakingId}
           spokenSymptomText={spokenSymptomText}
           onChangeSpokenSymptom={handleSpokenSymptomCaptured}
@@ -487,6 +491,16 @@ export default function App() {
           onSpeak={handleSpeak}
           isSpeakingId={isSpeakingId}
           onMandiContextChange={setActiveMandiData}
+          activeDiagnosis={
+            diagnosticResult
+              ? {
+                  crop_name: diagnosticResult.cropName,
+                  disease_name: diagnosticResult.diseaseName,
+                  confidence: diagnosticResult.confidence,
+                }
+              : null
+          }
+          userCoords={userCoords}
         />
       )}
 
